@@ -1,0 +1,447 @@
+/* ========================================
+   Custom Styles for JinXi Blog
+   Deep Dark Theme — readable & professional
+   ======================================== */
+
+/* --- Dark Theme Variables Override --- */
+[data-theme='dark'] {
+  /* Deeper background with slight blue tint */
+  --global-bg: #0d1117;
+  /* Higher contrast text: 85% white for body, 92% for headings */
+  --font-color: rgba(255, 255, 255, 0.85);
+  --text-highlight-color: rgba(255, 255, 255, 0.95);
+  /* Cards: slightly lighter than bg for depth */
+  --card-bg: #161b22;
+  --sidebar-bg: #161b22;
+  /* Borders and separators */
+  --hr-border: rgba(255, 255, 255, 0.15);
+  --light-grey: rgba(255, 255, 255, 0.7);
+  --dark-grey: rgba(255, 255, 255, 0.15);
+  /* Interactive */
+  --btn-bg: #21262d;
+  --btn-hover-color: #2d333b;
+  --text-bg-hover: rgba(56, 139, 253, 0.25);
+  /* Search */
+  --search-bg: #161b22;
+  --search-input-color: rgba(255, 255, 255, 0.85);
+  /* Code */
+  --tab-border-color: #30363d;
+  --tab-button-bg: #21262d;
+  /* Blockquote */
+  --blockquote-bg: rgba(56, 139, 253, 0.08);
+  --blockquote-color: rgba(255, 255, 255, 0.7);
+  /* Scrollbar */
+  --scrollbar-color: #388bfd;
+  /* Card shadows — subtle glow */
+  --card-box-shadow: 0 2px 8px 2px rgba(0, 0, 0, 0.3);
+  --card-hover-box-shadow: 0 6px 20px 4px rgba(56, 139, 253, 0.12);
+  /* Mark / overlay */
+  --mark-bg: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='dark'] #page-header.nav-fixed > #nav,
+[data-theme='dark'] #page-header.not-top-img > #nav {
+  background: rgba(13, 17, 23, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* --- Navigation Bar --- */
+#nav {
+  height: 64px;
+  font-size: 1.2em;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+#nav .site-name {
+  font-size: 1.15em;
+  letter-spacing: 0.5px;
+}
+
+#nav .menus_item {
+  padding: 0 0 0 18px;
+}
+
+#nav .site-page {
+  font-size: 0.85em;
+  letter-spacing: 0.3px;
+  padding-bottom: 4px;
+}
+
+/* --- Site Title (Home Banner) --- */
+#site-title {
+  font-size: 2.6em !important;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+@media screen and (min-width: 768px) {
+  #site-title {
+    font-size: 3.4em !important;
+  }
+}
+
+#site-subtitle {
+  font-size: 1.1em !important;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+@media screen and (min-width: 768px) {
+  #site-subtitle {
+    font-size: 1.5em !important;
+  }
+}
+
+/* --- Homepage Post Cards --- */
+.recent-post-item {
+  transition: all 0.35s ease;
+  border-radius: 12px !important;
+}
+
+.recent-post-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(7, 17, 27, 0.12) !important;
+}
+
+[data-theme='dark'] .recent-post-item:hover {
+  box-shadow: 0 8px 28px rgba(56, 139, 253, 0.15) !important;
+}
+
+.recent-post-info .article-title {
+  font-size: 1.45em !important;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@media screen and (max-width: 768px) {
+  .recent-post-info .article-title {
+    font-size: 1.3em !important;
+  }
+}
+
+.recent-post-info .content {
+  font-size: 0.95em;
+  line-height: 1.7;
+  -webkit-line-clamp: 3;
+}
+
+/* Light mode content color */
+[data-theme='light'] .recent-post-info .content {
+  color: #666;
+}
+
+/* Dark mode content color — brighter for readability */
+[data-theme='dark'] .recent-post-info .content {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.recent-post-info .article-meta-wrap {
+  font-size: 0.88em;
+  margin-top: 10px;
+}
+
+/* --- Post Page --- */
+#post-info .post-title {
+  font-size: 2.2em !important;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+@media screen and (max-width: 768px) {
+  #post-info .post-title {
+    font-size: 1.7em !important;
+  }
+}
+
+.post-content h1,
+.post-content h2,
+.post-content h3 {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.post-content h2 {
+  font-size: 1.55em;
+  margin-top: 2.5em;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+[data-theme='dark'] .post-content h2 {
+  border-bottom-color: #30363d;
+}
+
+.post-content h3 {
+  font-size: 1.3em;
+  margin-top: 2em;
+}
+
+.post-content p {
+  line-height: 1.9;
+  margin-bottom: 1.2em;
+}
+
+.post-content ul,
+.post-content ol {
+  padding-left: 1.8em;
+  margin-bottom: 1em;
+}
+
+.post-content li {
+  margin: 6px 0;
+  line-height: 1.8;
+}
+
+/* Dark mode code blocks — slightly lighter bg */
+[data-theme='dark'] .container code {
+  background: #21262d;
+}
+
+/* --- Aside / Sidebar Cards --- */
+.card-widget {
+  border-radius: 12px !important;
+  padding: 22px 24px !important;
+}
+
+.card-info .author-info-name {
+  font-size: 1.4em !important;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.card-info .author-info-description {
+  font-size: 0.92em;
+  margin-top: 2px;
+}
+
+[data-theme='light'] .card-info .author-info-description {
+  color: #858585;
+}
+
+[data-theme='dark'] .card-info .author-info-description {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.avatar-img {
+  width: 100px !important;
+  height: 100px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='light'] .avatar-img {
+  border: 3px solid rgba(255, 255, 255, 0.8);
+}
+
+[data-theme='dark'] .avatar-img {
+  border: 3px solid rgba(255, 255, 255, 0.15);
+}
+
+.item-headline {
+  font-size: 1.1em;
+  font-weight: 600;
+  padding-bottom: 8px;
+}
+
+[data-theme='light'] .item-headline {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+[data-theme='dark'] .item-headline {
+  border-bottom: 1px solid #30363d;
+}
+
+.item-headline span {
+  margin-left: 8px;
+}
+
+/* --- Resume Page --- */
+.page .default-page {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.page h2 {
+  font-size: 2em !important;
+  text-align: center;
+  margin-bottom: 0.3em;
+  border-bottom: none !important;
+}
+
+.page h3 {
+  font-size: 1.35em !important;
+  margin-top: 2em;
+  padding-bottom: 6px;
+  display: inline-block;
+}
+
+[data-theme='light'] .page h3 {
+  color: #49B1F5;
+  border-bottom: 2px solid #49B1F5;
+}
+
+[data-theme='dark'] .page h3 {
+  color: #58a6ff;
+  border-bottom: 2px solid #58a6ff;
+}
+
+.page h4 {
+  font-size: 1.1em !important;
+  font-weight: 600;
+  margin-top: 1.5em;
+}
+
+[data-theme='light'] .page h4 {
+  color: #4C4948;
+}
+
+[data-theme='dark'] .page h4 {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.page ul {
+  list-style: none;
+  padding-left: 0 !important;
+}
+
+.page ul li {
+  position: relative;
+  padding-left: 18px;
+  margin: 8px 0;
+}
+
+.page ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+[data-theme='light'] .page ul li::before {
+  background: #49B1F5;
+}
+
+[data-theme='dark'] .page ul li::before {
+  background: #58a6ff;
+}
+
+.page hr {
+  border: none;
+  height: 1px;
+  margin: 1.5em 0;
+}
+
+[data-theme='light'] .page hr {
+  background: linear-gradient(to right, transparent, #ddd, transparent);
+}
+
+[data-theme='dark'] .page hr {
+  background: linear-gradient(to right, transparent, #30363d, transparent);
+}
+
+.page blockquote {
+  padding: 12px 20px;
+  margin: 2em 0;
+  font-style: italic;
+  border-radius: 0 8px 8px 0;
+}
+
+[data-theme='light'] .page blockquote {
+  border-left: 4px solid #49B1F5;
+  background: #f8fbff;
+  color: #666;
+}
+
+[data-theme='dark'] .page blockquote {
+  border-left: 4px solid #58a6ff;
+  background: rgba(56, 139, 253, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* --- Footer --- */
+#footer {
+  font-size: 0.9em;
+  letter-spacing: 0.3px;
+}
+
+/* --- Scroll Down Arrow --- */
+#scroll-down .scroll-down-effects {
+  font-size: 24px;
+}
+
+/* --- Overall Smooth Transitions --- */
+a {
+  transition: color 0.25s ease, text-decoration 0.25s ease;
+}
+
+/* --- Light mode card shadows --- */
+:root {
+  --card-box-shadow: 0 2px 10px 4px rgba(7, 17, 27, 0.04);
+  --card-hover-box-shadow: 0 4px 16px 6px rgba(7, 17, 27, 0.08);
+}
+
+/* --- Dark mode link color — brighter blue for contrast --- */
+[data-theme='dark'] a {
+  color: #58a6ff;
+}
+
+[data-theme='dark'] a:hover {
+  color: #79c0ff;
+}
+
+/* --- Dark mode inline code — better contrast --- */
+[data-theme='dark'] .container code {
+  color: #e6b673;
+}
+
+/* --- Dark mode post meta --- */
+[data-theme='dark'] .article-meta-wrap,
+[data-theme='dark'] .post-meta-date {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* --- Dark mode separator in aside list --- */
+[data-theme='dark'] .aside-list-item:not(:last-child) {
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* --- Dark mode tags — slightly brighter for visibility --- */
+[data-theme='dark'] .post-meta__tags {
+  border-color: #58a6ff !important;
+  color: #58a6ff !important;
+}
+
+[data-theme='dark'] .post-meta__tags:hover {
+  background: #58a6ff !important;
+  color: #0d1117 !important;
+}
+
+/* --- Dark mode TOC active link --- */
+[data-theme='dark'] .toc-link.active {
+  background: #58a6ff !important;
+}
+
+/* --- Dark mode selection color --- */
+[data-theme='dark'] ::selection {
+  background: #388bfd;
+  color: #fff;
+}
+
+/* --- Dark mode table --- */
+[data-theme='dark'] table {
+  border-top-color: #30363d;
+  border-left-color: #30363d;
+}
+
+[data-theme='dark'] table th,
+[data-theme='dark'] table td {
+  border-color: #30363d;
+}
+
+[data-theme='dark'] table thead {
+  background: rgba(56, 139, 253, 0.08);
+}
