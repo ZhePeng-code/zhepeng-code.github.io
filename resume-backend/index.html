@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Backend Resume | Peng Zhe's Blog</title><meta name="author" content="Peng Zhe"><meta name="copyright" content="Peng Zhe"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0d0d0d"><meta name="description" content="Robotics &amp; AI   Backend        EN     &#x2F;     中文      Peng Zhe彭哲Backend Developer后端开发工程师 | GitHub | Email | 1737321003617373210036  Personal Highlights个人优势 High-Concurrency Engineering: Independently">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Backend Resume">
+<meta property="og:url" content="https://zhepeng-code.github.io/resume-backend/index.html">
+<meta property="og:site_name" content="Peng Zhe&#39;s Blog">
+<meta property="og:description" content="Robotics &amp; AI   Backend        EN     &#x2F;     中文      Peng Zhe彭哲Backend Developer后端开发工程师 | GitHub | Email | 1737321003617373210036  Personal Highlights个人优势 High-Concurrency Engineering: Independently">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://zhepeng-code.github.io/img/butterfly-icon.png">
+<meta property="article:published_time" content="2026-07-18T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-07-19T12:41:57.390Z">
+<meta property="article:author" content="Peng Zhe">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://zhepeng-code.github.io/img/butterfly-icon.png"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://zhepeng-code.github.io/resume-backend/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//fonts.googleapis.com" crossorigin=""/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.6.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&amp;display=swap" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"No results found for: ${query}","hits_stats":"${hits} articles found"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"You have switched to Traditional Chinese","cht_to_chs":"You have switched to Simplified Chinese","day_to_night":"You have switched to Dark Mode","night_to_day":"You have switched to Light Mode","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Backend Resume',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><link rel="stylesheet" href="/css/custom.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">Loading...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">2</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">4</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">1</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-book"></i><span> Notes</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-file-alt"></i><span> Resume</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/resume-algo/"><i class="fa-fw fas fa-robot"></i><span> Robotics &amp; AI</span></a></li><li><a class="site-page child" href="/resume-backend/"><i class="fa-fw fas fa-server"></i><span> Backend</span></a></li></ul></div></div></div></div><div class="page type-resume" id="body-wrap"><header class="not-home-page fixed" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Peng Zhe's Blog</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-book"></i><span> Notes</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-file-alt"></i><span> Resume</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/resume-algo/"><i class="fa-fw fas fa-robot"></i><span> Robotics &amp; AI</span></a></li><li><a class="site-page child" href="/resume-backend/"><i class="fa-fw fas fa-server"></i><span> Backend</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title">Backend Resume</h1></div></header><main class="layout hide-aside" id="content-inner"><div id="page"><div class="container" id="article-container"><div class="resume-tabs">
+  <a class="resume-tab" href="/resume-algo/">Robotics & AI</a>
+  <a class="resume-tab active" href="/resume-backend/">Backend</a>
+  <span class="resume-lang-switch" onclick="toggleLang()">
+    <span data-lang="en" class="lang-label active">EN</span>
+    <span class="lang-divider">/</span>
+    <span data-lang="zh" class="lang-label">中文</span>
+  </span>
+</div>
+
+<h2 id="Peng-Zhe彭哲"><a href="#Peng-Zhe彭哲" class="headerlink" title="Peng Zhe彭哲"></a><span data-lang="en">Peng Zhe</span><span data-lang="zh">彭哲</span></h2><p><strong><span data-lang="en">Backend Developer</span><span data-lang="zh">后端开发工程师</span></strong> | <a target="_blank" rel="noopener" href="https://github.com/ZhePeng-code">GitHub</a> | <a href="mailto:&#x32;&#x35;&#x34;&#x39;&#55;&#55;&#x35;&#56;&#x39;&#x36;&#x40;&#x71;&#113;&#x2e;&#x63;&#111;&#x6d;">Email</a> | <span data-lang="en">17373210036</span><span data-lang="zh">17373210036</span></p>
+<hr>
+<h3 id="Personal-Highlights个人优势"><a href="#Personal-Highlights个人优势" class="headerlink" title="Personal Highlights个人优势"></a><span data-lang="en">Personal Highlights</span><span data-lang="zh">个人优势</span></h3><ul>
+<li><span data-lang="en"><strong>High-Concurrency Engineering:</strong> Independently built a decryption scheduling system handling 3M+ daily requests (FastAPI + Redis), achieving 99.9% core availability and peak QPS 150+</span><span data-lang="zh"><strong>高并发工程：</strong> 独立开发日请求量 300万+ 的解密调度系统（FastAPI + Redis），核心链路可用性 99.9%，峰值 QPS 150+</span></li>
+<li><span data-lang="en"><strong>Full-Stack Delivery:</strong> Solid Java (SpringBoot) and Python (FastAPI) skills, experienced in MySQL optimization, Redis caching&#x2F;queue, and WebSocket real-time communication</span><span data-lang="zh"><strong>全栈交付：</strong> 扎实掌握 Java（SpringBoot）与 Python（FastAPI）技术栈，熟悉 MySQL 优化、Redis 缓存&#x2F;队列及 WebSocket 实时通信</span></li>
+<li><span data-lang="en"><strong>Academic Strength:</strong> First author of SCI paper; Provincial Challenge Cup Second Prize; Admitted to Shenzhen University M.S. in AI</span><span data-lang="zh"><strong>学术实力：</strong> SCI 期刊第一作者；挑战杯省级二等奖；保研深圳大学人工智能硕士</span></li>
+</ul>
+<hr>
+<h3 id="Education教育背景"><a href="#Education教育背景" class="headerlink" title="Education教育背景"></a><span data-lang="en">Education</span><span data-lang="zh">教育背景</span></h3><p><strong><span data-lang="en">Shenzhen University</span><span data-lang="zh">深圳大学</span></strong> — <span data-lang="en">M.S. in Artificial Intelligence</span><span data-lang="zh">人工智能硕士</span><br><em><span data-lang="en">2026 - 2029</span><span data-lang="zh">2026 - 2029</span></em></p>
+<p><strong><span data-lang="en">Jishou University</span><span data-lang="zh">吉首大学</span></strong> — <span data-lang="en">B.S. in Software Engineering</span><span data-lang="zh">软件工程本科</span><br><em><span data-lang="en">2022 - 2026</span><span data-lang="zh">2022 - 2026</span></em></p>
+<ul>
+<li><span data-lang="en"><strong>Ranking:</strong> Top 10% | <strong>Role:</strong> Study Commissioner | <strong>English:</strong> CET-6</span><span data-lang="zh"><strong>排名：</strong> 前10% | <strong>职务：</strong> 学习委员 | <strong>英语：</strong> CET-6</span></li>
+</ul>
+<hr>
+<h3 id="Technical-Skills技术技能"><a href="#Technical-Skills技术技能" class="headerlink" title="Technical Skills技术技能"></a><span data-lang="en">Technical Skills</span><span data-lang="zh">技术技能</span></h3><div class="skills-grid">
+  <div class="skill-category">
+    <h4><span data-lang="en">Backend Stack</span><span data-lang="zh">后端技术栈</span></h4>
+    <p><span data-lang="en">Java (SpringBoot, MyBatis-Plus), Python (FastAPI, Flask), SpringCloud (familiar)</span><span data-lang="zh">Java（SpringBoot、MyBatis-Plus）、Python（FastAPI、Flask）、了解 SpringCloud</span></p>
+  </div>
+  <div class="skill-category">
+    <h4><span data-lang="en">Database & Cache</span><span data-lang="zh">数据库与缓存</span></h4>
+    <p><span data-lang="en">MySQL (index optimization, SQL tuning), Redis (cache, queue), SQLite</span><span data-lang="zh">MySQL（索引优化、SQL 调优）、Redis（缓存、队列）、SQLite</span></p>
+  </div>
+  <div class="skill-category">
+    <h4><span data-lang="en">Communication</span><span data-lang="zh">通信协议</span></h4>
+    <p><span data-lang="en">WebSocket, UDP/TCP, RESTful API, gRPC (familiar)</span><span data-lang="zh">WebSocket、UDP/TCP、RESTful API、了解 gRPC</span></p>
+  </div>
+  <div class="skill-category">
+    <h4><span data-lang="en">Dev Tools</span><span data-lang="zh">开发工具</span></h4>
+    <p>Git, Docker, Linux, Apifox, Copilot/Cursor</p>
+  </div>
+</div>
+
+<hr>
+<h3 id="Work-Experience实习经历"><a href="#Work-Experience实习经历" class="headerlink" title="Work Experience实习经历"></a><span data-lang="en">Work Experience</span><span data-lang="zh">实习经历</span></h3><h4 id="Hunan-Xingxun-Technology-—-Backend-Developer湖南星巡科技有限公司-—-后端开发工程师"><a href="#Hunan-Xingxun-Technology-—-Backend-Developer湖南星巡科技有限公司-—-后端开发工程师" class="headerlink" title="Hunan Xingxun Technology — Backend Developer湖南星巡科技有限公司 — 后端开发工程师"></a><span data-lang="en">Hunan Xingxun Technology — Backend Developer</span><span data-lang="zh">湖南星巡科技有限公司 — 后端开发工程师</span></h4><p><em><span data-lang="en">2025.12 - 2026.05</span><span data-lang="zh">2025.12 - 2026.05</span></em></p>
+<p><strong><span data-lang="en">Project 1: Anti-Drone Platform (Backend Core)</span><span data-lang="zh">项目一：反无人机平台（后端核心）</span></strong></p>
+<ul>
+<li><span data-lang="en">Built UDP communication module in SpringBoot for real-time data exchange with drone spectrum detection</span><span data-lang="zh">基于 SpringBoot 实现 UDP 通信模块，与无人机频谱侦测模块实时通信</span></li>
+<li><span data-lang="en">Designed protocol forwarding mechanism, routing encrypted data to Alibaba Cloud ECS decryption system</span><span data-lang="zh">设计 04 协议转发机制，将加密数据转发至阿里云 ECS 解密调度系统</span></li>
+<li><span data-lang="en">Developed WebSocket interface for real-time drone data push to frontend dashboard</span><span data-lang="zh">开发 WebSocket 接口，实时推送解密后无人机数据至前端大屏</span></li>
+<li><span data-lang="en">Implemented auto-update interface supporting RK3588 board software upgrade</span><span data-lang="zh">实现检查更新与一键更新接口，支持 RK3588 开发板软件自动升级</span></li>
+</ul>
+<p><strong><span data-lang="en">Project 2: Decryption Scheduling &amp; Load Balancing System (FastAPI + Redis)</span><span data-lang="zh">项目二：解密调度与负载均衡系统（FastAPI + Redis）</span></strong></p>
+<ul>
+<li><span data-lang="en"><strong>Independently developed</strong> FastAPI-based decryption scheduling system with Redis caching &amp; FIFO queue</span><span data-lang="zh"><strong>独立开发</strong>基于 FastAPI 的解密调度系统，采用 Redis 实现请求缓存与 FIFO 队列</span></li>
+<li><span data-lang="en">Designed round-robin load balancing, reducing CPU utilization variance from 40% to under 5%, <strong>cluster throughput +200%</strong></span><span data-lang="zh">设计轮询负载均衡策略，CPU 利用率差异从 40% 缩小至 5% 以内，<strong>集群吞吐量提升 200%</strong></span></li>
+<li><span data-lang="en"><strong>3M+ daily requests</strong>, peak QPS 150+, avg task latency &lt;80ms, <strong>99.9% core availability</strong></span><span data-lang="zh"><strong>日均 300万+ 请求</strong>，峰值 QPS 150+，平均耗时 80ms 内，<strong>核心链路可用性 99.9%</strong></span></li>
+<li><span data-lang="en">Built auto-detection &amp; SMS alerting, reducing fault discovery time to under 1 minute</span><span data-lang="zh">通过自动检测与短信告警将故障发现时间缩短至 1 分钟内</span></li>
+</ul>
+<p><strong><span data-lang="en">Project 3: Admin Management System (RuoYi Framework)</span><span data-lang="zh">项目三：后台管理系统（若依框架）</span></strong></p>
+<ul>
+<li><span data-lang="en">Implemented user management, permission levels, and decryption balance management</span><span data-lang="zh">实现用户管理、权限等级调整、解密余额管理</span></li>
+<li><span data-lang="en">Developed user behavior analytics module (daily&#x2F;monthly tracking)</span><span data-lang="zh">开发用户行为统计模块（日&#x2F;月维度追踪）</span></li>
+<li><span data-lang="en">Designed data visualization dashboard for server status monitoring</span><span data-lang="zh">设计数据可视化面板，展示各服务器运行状态</span></li>
+</ul>
+<h4 id="Aerospace-Xingyun-Technology-—-Frontend-Developer航天行云科技有限公司-—-前端开发工程师"><a href="#Aerospace-Xingyun-Technology-—-Frontend-Developer航天行云科技有限公司-—-前端开发工程师" class="headerlink" title="Aerospace Xingyun Technology — Frontend Developer航天行云科技有限公司 — 前端开发工程师"></a><span data-lang="en">Aerospace Xingyun Technology — Frontend Developer</span><span data-lang="zh">航天行云科技有限公司 — 前端开发工程师</span></h4><p><em><span data-lang="en">2025.10 - 2025.11</span><span data-lang="zh">2025.10 - 2025.11</span></em></p>
+<ul>
+<li><span data-lang="en">Fixed 10+ frontend bugs (data rendering, component communication issues)</span><span data-lang="zh">修复 10 余个前端 Bug（数据渲染、组件通信）</span></li>
+<li><span data-lang="en">Built WebSocket-based frontend map page displaying real-time drone data</span><span data-lang="zh">基于 WebSocket 设计实现前端地图页面，展示无人机动态数据</span></li>
+<li><span data-lang="en">Refactored page styles and optimized user interaction experience</span><span data-lang="zh">重构部分页面样式，优化用户交互体验</span></li>
+</ul>
+<hr>
+<h3 id="Projects项目经历"><a href="#Projects项目经历" class="headerlink" title="Projects项目经历"></a><span data-lang="en">Projects</span><span data-lang="zh">项目经历</span></h3><h4 id="Lab-Management-System-Full-Stack-实验室管理系统（全栈）"><a href="#Lab-Management-System-Full-Stack-实验室管理系统（全栈）" class="headerlink" title="Lab Management System (Full-Stack)实验室管理系统（全栈）"></a><span data-lang="en">Lab Management System (Full-Stack)</span><span data-lang="zh">实验室管理系统（全栈）</span></h4><p><em><span data-lang="en">Independent Developer | 2025.03 - 2026.03</span><span data-lang="zh">独立开发者 | 2025.03 - 2026.03</span></em></p>
+<ul>
+<li><span data-lang="en">Tech stack: Vue3 + ElementPlus (frontend), SpringBoot + MyBatis-Plus + MySQL (backend)</span><span data-lang="zh">技术栈：Vue3 + ElementPlus（前端），SpringBoot + MyBatis-Plus + MySQL（后端）</span></li>
+<li><span data-lang="en">Implemented equipment reservation, usage tracking, and tiered permissions</span><span data-lang="zh">实现实验室设备预约、使用记录管理、权限分级等功能</span></li>
+<li><span data-lang="en">Designed RBAC permission model (admin&#x2F;teacher&#x2F;student three-level access)</span><span data-lang="zh">设计 RBAC 权限模型（管理员&#x2F;教师&#x2F;学生三级权限）</span></li>
+<li><span data-lang="en">Optimized equipment query API, reducing response time by 40%</span><span data-lang="zh">优化设备查询接口，响应时间减少 40%</span></li>
+</ul>
+<h4 id="Zeroing-Neural-Network-Research零化神经网络研究"><a href="#Zeroing-Neural-Network-Research零化神经网络研究" class="headerlink" title="Zeroing Neural Network Research零化神经网络研究"></a><span data-lang="en">Zeroing Neural Network Research</span><span data-lang="zh">零化神经网络研究</span></h4><p><em><span data-lang="en">Project Lead | 2025.04 - 2025.06</span><span data-lang="zh">项目负责人 | 2025.04 - 2025.06</span></em></p>
+<ul>
+<li><span data-lang="en">Published as first author in SCI journal <em>Mathematics</em></span><span data-lang="zh">以第一作者在 SCI 期刊《Mathematics》发表论文</span></li>
+<li><span data-lang="en">Won Challenge Cup Provincial Second Prize as project lead</span><span data-lang="zh">以项目负责人获挑战杯省级二等奖</span></li>
+</ul>
+<hr>
+<h3 id="Honors-Certifications荣誉-证书"><a href="#Honors-Certifications荣誉-证书" class="headerlink" title="Honors &amp; Certifications荣誉 &amp; 证书"></a><span data-lang="en">Honors &amp; Certifications</span><span data-lang="zh">荣誉 &amp; 证书</span></h3><ul>
+<li><span data-lang="en">SCI Paper (First Author) — <em>Mathematics</em> journal</span><span data-lang="zh">SCI 论文（第一作者）—《Mathematics》期刊</span></li>
+<li><span data-lang="en">Challenge Cup Provincial Second Prize (Project Lead)</span><span data-lang="zh">挑战杯省级二等奖（项目负责人）</span></li>
+<li><span data-lang="en">Recommended for Postgraduate Admission — Shenzhen University, AI</span><span data-lang="zh">保研至深圳大学人工智能专业</span></li>
+<li><span data-lang="en">CET-6 Certified</span><span data-lang="zh">大学英语六级 (CET-6)</span></li>
+</ul>
+<hr>
+<blockquote>
+<p><span data-lang="en">“Make it work, make it right, make it fast.” — Kent Beck</span><span data-lang="zh">“先让它能跑，再让它正确，最后让它快。” — Kent Beck</span></p>
+</blockquote>
+<script>
+function toggleLang() {
+  var current = document.querySelector('.lang-label.active').getAttribute('data-lang');
+  var next = current === 'en' ? 'zh' : 'en';
+  document.querySelectorAll('[data-lang]').forEach(function(el) {
+    if (el.classList.contains('lang-label')) {
+      el.classList.toggle('active', el.getAttribute('data-lang') === next);
+    } else {
+      el.style.display = el.getAttribute('data-lang') === next ? '' : 'none';
+    }
+  });
+}
+document.querySelectorAll('[data-lang="zh"]').forEach(function(el) {
+  if (!el.classList.contains('lang-label')) el.style.display = 'none';
+});
+</script>
+</div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Peng Zhe</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.6.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.6.0"></script><script src="/js/main.js?v=5.6.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/fireworks.min.js"></script><script id="canvas_nest" defer="defer" color="88,166,255" opacity="0.5" zIndex="-1" count="150" mobile="true" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-nest.min.js"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading Database</span></div><div class="local-search-input"><input placeholder="请输入关键字进行查找" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.6.0"></script></div></div></body></html>

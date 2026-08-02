@@ -4,6 +4,37 @@
   
     
     <entry>
+      <title>理解 MCP：一套标准化的工具箱与统一调用协议</title>
+      <link href="/2026/07/24/understanding-mcp/"/>
+      <url>/2026/07/24/understanding-mcp/</url>
+      
+        <content type="html"><![CDATA[<p>今天系统地学习了一下 <strong>MCP（Model Context Protocol，模型上下文协议）</strong>，有一个特别清晰的比喻一直萦绕在脑子里，这里把它记下来，方便以后回顾。</p><blockquote><p>MCP 服务，就是一套<strong>标准化的工具箱</strong>，静静地等着被客户端调用；而 MCP 协议，就是一套<strong>规范的协议</strong>，让不同的客户端去调用这套工具箱时，只需要写一套代码。</p></blockquote><p>下面展开说说这两个核心概念。</p><h2 id="一、MCP-服务：一套标准化的工具箱"><a href="#一、MCP-服务：一套标准化的工具箱" class="headerlink" title="一、MCP 服务：一套标准化的工具箱"></a>一、MCP 服务：一套标准化的工具箱</h2><p>可以把 MCP 服务理解成一个「工具箱」。</p><p>平时我们让 AI 模型去干活，模型本身只有「脑子」，没有「手」——它不会查数据库、不会读文件、不会调天气接口。这些能力，都需要外部工具来提供。</p><p>MCP 服务做的事情，就是把这些能力<strong>标准化地封装好</strong>：</p><ul><li>提供一组定义清晰的能力（工具 &#x2F; Tool、资源 &#x2F; Resource、提示 &#x2F; Prompt）。</li><li>每个能力都有统一的输入、输出格式。</li><li>它自己不挑客户端，谁按照规范来「拿」，它就把能力给谁。</li></ul><p>所以它就像摆在桌面上的工具箱：<strong>工具都摆好了，接口都对齐了，就等一个合格的「使用者」来调用</strong>。</p><h2 id="二、MCP-协议：一套规范，让不同客户端只写一套代码"><a href="#二、MCP-协议：一套规范，让不同客户端只写一套代码" class="headerlink" title="二、MCP 协议：一套规范，让不同客户端只写一套代码"></a>二、MCP 协议：一套规范，让不同客户端只写一套代码</h2><p>如果没有统一协议，会是什么样？</p><ul><li>客户端 A 想连这个工具箱，得写一套适配代码。</li><li>客户端 B 想连，又得写一套。</li><li>换一个工具箱，之前写的代码大概率全废。</li></ul><p>这就是典型的「N 个客户端 × M 个工具 &#x3D; N×M 套集成代码」的灾难。</p><p><strong>MCP 协议的价值就在这里</strong>：它规定了一套通用的「对话方式」——客户端和服务之间怎么握手、怎么发现能力、怎么传参数、怎么拿结果，全部标准化。</p><p>带来的好处非常直接：</p><ol><li><strong>一次实现，处处可用。</strong> 只要客户端按 MCP 协议实现一次，之后无论接哪个 MCP 服务，都不用重写集成代码。</li><li><strong>服务可插拔。</strong> 工具箱换一个、加一个，客户端无需改动，热插拔即可。</li><li><strong>生态互通。</strong> 不同团队、不同厂商做出来的工具箱，只要符合协议，就能被任意兼容的客户端调用。</li></ol><p>一句话总结：<strong>协议统一了接口，客户端与服务解耦，于是「一套代码」就能驱动「无数工具」。</strong></p><h2 id="三、一张图理清关系"><a href="#三、一张图理清关系" class="headerlink" title="三、一张图理清关系"></a>三、一张图理清关系</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">┌─────────────┐      MCP 协议（统一规范）      ┌─────────────┐</span><br><span class="line">│  客户端 A    │  ◄──────────────────────────►  │             │</span><br><span class="line">│  (IDE/对话)  │                                │  MCP 服务 1  │</span><br><span class="line">├─────────────┤     同一套调用代码即可          │  (工具箱)    │</span><br><span class="line">│  客户端 B    │  ◄──────────────────────────►  │             │</span><br><span class="line">│  (Agent 等)  │                                ├─────────────┤</span><br><span class="line">├─────────────┤                                │  MCP 服务 2  │</span><br><span class="line">│  客户端 C    │  ◄──────────────────────────►  │  (工具箱)    │</span><br><span class="line">│  (CLI 等)   │                                │             │</span><br><span class="line">└─────────────┘                                └─────────────┘</span><br></pre></td></tr></table></figure><p>客户端不管有多少个，调用的「姿势」都一致；服务不管换了多少个，客户端都不用改代码。这就是 MCP 想要解决的核心问题。</p><h2 id="四、相关项目"><a href="#四、相关项目" class="headerlink" title="四、相关项目"></a>四、相关项目</h2><p>本文提到的 MCP 服务实践项目（基于腾讯混元 Hy3 的知识库问答 MCP Server）：</p><ul><li>项目地址：<a href="https://github.com/ZhePeng-code/Hy3">https://github.com/ZhePeng-code/Hy3</a></li></ul><p>这是一个让任意 MCP 客户端无需额外开发即可「读取本地文档 + 用 Hy3 问答」的标准化工具箱示例，正好对应本文所说的「MCP 服务＝工具箱、MCP 协议＝统一调用规范」的概念。</p><h2 id="五、小结"><a href="#五、小结" class="headerlink" title="五、小结"></a>五、小结</h2><ul><li><strong>MCP 服务＝标准化的工具箱</strong>：能力封装好，等着被调用。</li><li><strong>MCP 协议＝通用的调用规范</strong>：让不同客户端只用一套代码，就能驱动任意符合规范的工具箱。</li></ul><p>理解到这一层，再看各种「MCP 连接器」「MCP 服务端」「MCP 客户端」的概念，基本就能对号入座了。后面真正动手搭一个 MCP 服务的时候，再补一篇更实战的记录。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 技术笔记 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> MCP </tag>
+            
+            <tag> AI </tag>
+            
+            <tag> 工具协议 </tag>
+            
+            <tag> 学习笔记 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Hello World</title>
       <link href="/2026/07/18/hello-world/"/>
       <url>/2026/07/18/hello-world/</url>

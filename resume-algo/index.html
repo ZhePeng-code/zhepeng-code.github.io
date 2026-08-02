@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Robotics &amp; AI Resume | Peng Zhe's Blog</title><meta name="author" content="Peng Zhe"><meta name="copyright" content="Peng Zhe"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0d0d0d"><meta name="description" content="Robotics &amp; AI   Backend        EN     &#x2F;     中文      Peng Zhe彭哲Robotics &amp; AI Engineer机器人 &amp; AI 工程师 | GitHub | Email | 1737321003617373210036  Personal Highlights个人优势 Academic Achievement: Fir">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Robotics &amp; AI Resume">
+<meta property="og:url" content="https://zhepeng-code.github.io/resume-algo/index.html">
+<meta property="og:site_name" content="Peng Zhe&#39;s Blog">
+<meta property="og:description" content="Robotics &amp; AI   Backend        EN     &#x2F;     中文      Peng Zhe彭哲Robotics &amp; AI Engineer机器人 &amp; AI 工程师 | GitHub | Email | 1737321003617373210036  Personal Highlights个人优势 Academic Achievement: Fir">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://zhepeng-code.github.io/img/butterfly-icon.png">
+<meta property="article:published_time" content="2026-07-18T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-07-19T12:40:40.442Z">
+<meta property="article:author" content="Peng Zhe">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://zhepeng-code.github.io/img/butterfly-icon.png"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://zhepeng-code.github.io/resume-algo/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//fonts.googleapis.com" crossorigin=""/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.6.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&amp;display=swap" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"No results found for: ${query}","hits_stats":"${hits} articles found"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"You have switched to Traditional Chinese","cht_to_chs":"You have switched to Simplified Chinese","day_to_night":"You have switched to Dark Mode","night_to_day":"You have switched to Light Mode","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Robotics & AI Resume',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><link rel="stylesheet" href="/css/custom.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">Loading...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">2</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">4</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">1</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-book"></i><span> Notes</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-file-alt"></i><span> Resume</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/resume-algo/"><i class="fa-fw fas fa-robot"></i><span> Robotics &amp; AI</span></a></li><li><a class="site-page child" href="/resume-backend/"><i class="fa-fw fas fa-server"></i><span> Backend</span></a></li></ul></div></div></div></div><div class="page type-resume" id="body-wrap"><header class="not-home-page fixed" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Peng Zhe's Blog</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-book"></i><span> Notes</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-file-alt"></i><span> Resume</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/resume-algo/"><i class="fa-fw fas fa-robot"></i><span> Robotics &amp; AI</span></a></li><li><a class="site-page child" href="/resume-backend/"><i class="fa-fw fas fa-server"></i><span> Backend</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title">Robotics &amp; AI Resume</h1></div></header><main class="layout hide-aside" id="content-inner"><div id="page"><div class="container" id="article-container"><div class="resume-tabs">
+  <a class="resume-tab active" href="/resume-algo/">Robotics & AI</a>
+  <a class="resume-tab" href="/resume-backend/">Backend</a>
+  <span class="resume-lang-switch" onclick="toggleLang()">
+    <span data-lang="en" class="lang-label active">EN</span>
+    <span class="lang-divider">/</span>
+    <span data-lang="zh" class="lang-label">中文</span>
+  </span>
+</div>
+
+<h2 id="Peng-Zhe彭哲"><a href="#Peng-Zhe彭哲" class="headerlink" title="Peng Zhe彭哲"></a><span data-lang="en">Peng Zhe</span><span data-lang="zh">彭哲</span></h2><p><strong><span data-lang="en">Robotics &amp; AI Engineer</span><span data-lang="zh">机器人 &amp; AI 工程师</span></strong> | <a target="_blank" rel="noopener" href="https://github.com/ZhePeng-code">GitHub</a> | <a href="mailto:&#50;&#x35;&#x34;&#57;&#55;&#55;&#53;&#x38;&#x39;&#54;&#64;&#x71;&#113;&#x2e;&#x63;&#x6f;&#109;">Email</a> | <span data-lang="en">17373210036</span><span data-lang="zh">17373210036</span></p>
+<hr>
+<h3 id="Personal-Highlights个人优势"><a href="#Personal-Highlights个人优势" class="headerlink" title="Personal Highlights个人优势"></a><span data-lang="en">Personal Highlights</span><span data-lang="zh">个人优势</span></h3><ul>
+<li><span data-lang="en"><strong>Academic Achievement:</strong> First author of SCI paper in <em>Mathematics</em>; Provincial Second Prize in Challenge Cup (Project Lead); Admitted to Shenzhen University for M.S. in AI</span><span data-lang="zh"><strong>学术成果：</strong> SCI 期刊《Mathematics》第一作者；挑战杯省级二等奖（项目负责人）；已保研深圳大学人工智能硕士</span></li>
+<li><span data-lang="en"><strong>Engineering Practice:</strong> Independently developed a high-concurrency decryption scheduling system handling 3M+ daily requests using FastAPI + Redis during internship</span><span data-lang="zh"><strong>工程实践：</strong> 实习期间独立开发日请求量 300万+ 的高并发解密调度系统（FastAPI + Redis）</span></li>
+<li><span data-lang="en"><strong>Robotics &amp; AI:</strong> Familiar with ROS2, understanding of VLA&#x2F;VLM large model directions, basic knowledge of LangChain&#x2F;RAG</span><span data-lang="zh"><strong>机器人 &amp; AI：</strong> 熟悉 ROS2，了解 VLA&#x2F;VLM 大模型方向，掌握 LangChain&#x2F;RAG 基本原理</span></li>
+</ul>
+<hr>
+<h3 id="Education教育背景"><a href="#Education教育背景" class="headerlink" title="Education教育背景"></a><span data-lang="en">Education</span><span data-lang="zh">教育背景</span></h3><p><strong><span data-lang="en">Shenzhen University</span><span data-lang="zh">深圳大学</span></strong> — <span data-lang="en">M.S. in Artificial Intelligence</span><span data-lang="zh">人工智能硕士</span><br><em><span data-lang="en">2026 - 2029</span><span data-lang="zh">2026 - 2029</span></em></p>
+<p><strong><span data-lang="en">Jishou University</span><span data-lang="zh">吉首大学</span></strong> — <span data-lang="en">B.S. in Software Engineering</span><span data-lang="zh">软件工程本科</span><br><em><span data-lang="en">2022 - 2026</span><span data-lang="zh">2022 - 2026</span></em></p>
+<ul>
+<li><span data-lang="en"><strong>Ranking:</strong> Top 10% | <strong>Role:</strong> Study Commissioner | <strong>English:</strong> CET-6, capable of reading and reproducing technical literature</span><span data-lang="zh"><strong>排名：</strong> 前10% | <strong>职务：</strong> 学习委员 | <strong>英语：</strong> CET-6，具备技术文献阅读与复现能力</span></li>
+<li><span data-lang="en"><strong>Lab:</strong> Zeroing Neural Network Research Group</span><span data-lang="zh"><strong>实验室：</strong> 零化神经网络研究组</span></li>
+</ul>
+<hr>
+<h3 id="Technical-Skills技术技能"><a href="#Technical-Skills技术技能" class="headerlink" title="Technical Skills技术技能"></a><span data-lang="en">Technical Skills</span><span data-lang="zh">技术技能</span></h3><div class="skills-grid">
+  <div class="skill-category">
+    <h4><span data-lang="en">Languages</span><span data-lang="zh">编程语言</span></h4>
+    <p>Python, Java, C/C++</p>
+  </div>
+  <div class="skill-category">
+    <h4><span data-lang="en">AI / Robotics</span><span data-lang="zh">AI / 机器人</span></h4>
+    <p><span data-lang="en">ROS2, LangChain, RAG, VLA/VLM (basic), PyTorch</span><span data-lang="zh">ROS2, LangChain, RAG, VLA/VLM（了解）, PyTorch</span></p>
+  </div>
+  <div class="skill-category">
+    <h4><span data-lang="en">Frameworks</span><span data-lang="zh">框架</span></h4>
+    <p>FastAPI, SpringBoot, Flask, MyBatis-Plus</p>
+  </div>
+  <div class="skill-category">
+    <h4><span data-lang="en">Tools</span><span data-lang="zh">工具</span></h4>
+    <p>Git, Docker, Linux, Redis, MySQL, Copilot/Cursor</p>
+  </div>
+</div>
+
+<hr>
+<h3 id="Research-Projects研究-项目"><a href="#Research-Projects研究-项目" class="headerlink" title="Research &amp; Projects研究 &amp; 项目"></a><span data-lang="en">Research &amp; Projects</span><span data-lang="zh">研究 &amp; 项目</span></h3><h4 id="Zeroing-Neural-Network-for-Time-Varying-Matrix-Equations零化神经网络求解时变矩阵方程"><a href="#Zeroing-Neural-Network-for-Time-Varying-Matrix-Equations零化神经网络求解时变矩阵方程" class="headerlink" title="Zeroing Neural Network for Time-Varying Matrix Equations零化神经网络求解时变矩阵方程"></a><span data-lang="en">Zeroing Neural Network for Time-Varying Matrix Equations</span><span data-lang="zh">零化神经网络求解时变矩阵方程</span></h4><p><em><span data-lang="en">Project Lead | 2025.04 - 2025.06</span><span data-lang="zh">项目负责人 | 2025.04 - 2025.06</span></em></p>
+<ul>
+<li><span data-lang="en">Investigated zeroing neural network approaches for efficiently solving time-varying matrix equations</span><span data-lang="zh">研究零化神经网络高效求解时变矩阵方程的方法</span></li>
+<li><span data-lang="en">Published as <strong>first author</strong> in SCI journal <em>Mathematics</em></span><span data-lang="zh">以<strong>第一作者</strong>在 SCI 期刊《Mathematics》发表论文</span></li>
+<li><span data-lang="en">Won Provincial Second Prize in Challenge Cup as project lead</span><span data-lang="zh">以项目负责人身份获挑战杯省级二等奖</span></li>
+</ul>
+<h4 id="High-Concurrency-Decryption-Scheduling-System高并发解密调度系统"><a href="#High-Concurrency-Decryption-Scheduling-System高并发解密调度系统" class="headerlink" title="High-Concurrency Decryption Scheduling System高并发解密调度系统"></a><span data-lang="en">High-Concurrency Decryption Scheduling System</span><span data-lang="zh">高并发解密调度系统</span></h4><p><em><span data-lang="en">Hunan Xingxun Tech | FastAPI + Redis | 2025.12 - 2026.05</span><span data-lang="zh">湖南星巡科技 | FastAPI + Redis | 2025.12 - 2026.05</span></em></p>
+<ul>
+<li><span data-lang="en">Independently developed a FastAPI-based decryption scheduling system with Redis FIFO queue</span><span data-lang="zh">独立开发基于 FastAPI 的解密调度系统，采用 Redis 实现 FIFO 队列</span></li>
+<li><span data-lang="en">Designed round-robin load balancing strategy, balancing CPU utilization variance to under 5%, improving cluster throughput by 200%</span><span data-lang="zh">设计轮询负载均衡策略，CPU 利用率差异缩小至 5% 以内，集群吞吐量提升 200%</span></li>
+<li><span data-lang="en">Daily 3M+ requests, peak QPS 150+, avg task latency &lt;80ms, 99.9% availability</span><span data-lang="zh">日均 300万+ 请求，峰值 QPS 150+，平均耗时 80ms 内，可用性 99.9%</span></li>
+</ul>
+<h4 id="Anti-Drone-Platform-—-UDP-WebSocket-Communication反无人机平台-—-UDP-WebSocket-通信"><a href="#Anti-Drone-Platform-—-UDP-WebSocket-Communication反无人机平台-—-UDP-WebSocket-通信" class="headerlink" title="Anti-Drone Platform — UDP &amp; WebSocket Communication反无人机平台 — UDP &amp; WebSocket 通信"></a><span data-lang="en">Anti-Drone Platform — UDP &amp; WebSocket Communication</span><span data-lang="zh">反无人机平台 — UDP &amp; WebSocket 通信</span></h4><p><em><span data-lang="en">Hunan Xingxun Tech | SpringBoot | 2025.12 - 2026.05</span><span data-lang="zh">湖南星巡科技 | SpringBoot | 2025.12 - 2026.05</span></em></p>
+<ul>
+<li><span data-lang="en">Built UDP communication module in SpringBoot for real-time data exchange with drone spectrum detection module</span><span data-lang="zh">基于 SpringBoot 实现 UDP 通信模块，与无人机频谱侦测模块实时通信</span></li>
+<li><span data-lang="en">Developed WebSocket interface for real-time drone data push to frontend dashboard</span><span data-lang="zh">开发 WebSocket 接口，实时推送无人机数据至前端大屏</span></li>
+</ul>
+<hr>
+<h3 id="Honors-Awards荣誉-奖项"><a href="#Honors-Awards荣誉-奖项" class="headerlink" title="Honors &amp; Awards荣誉 &amp; 奖项"></a><span data-lang="en">Honors &amp; Awards</span><span data-lang="zh">荣誉 &amp; 奖项</span></h3><ul>
+<li><span data-lang="en">SCI Paper (First Author) — <em>Mathematics</em> journal</span><span data-lang="zh">SCI 论文（第一作者）—《Mathematics》期刊</span></li>
+<li><span data-lang="en">Challenge Cup Provincial Second Prize (Project Lead)</span><span data-lang="zh">挑战杯省级二等奖（项目负责人）</span></li>
+<li><span data-lang="en">Recommended for Postgraduate Admission (保研) — Shenzhen University, AI</span><span data-lang="zh">保研至深圳大学人工智能专业</span></li>
+<li><span data-lang="en">CET-6 Certified</span><span data-lang="zh">大学英语六级 (CET-6)</span></li>
+</ul>
+<hr>
+<blockquote>
+<p><span data-lang="en">“Intelligence is the ability to adapt to change.” — Stephen Hawking</span><span data-lang="zh">“智慧就是适应变化的能力。” — 斯蒂芬·霍金</span></p>
+</blockquote>
+<script>
+function toggleLang() {
+  var current = document.querySelector('.lang-label.active').getAttribute('data-lang');
+  var next = current === 'en' ? 'zh' : 'en';
+  document.querySelectorAll('[data-lang]').forEach(function(el) {
+    if (el.classList.contains('lang-label')) {
+      el.classList.toggle('active', el.getAttribute('data-lang') === next);
+    } else {
+      el.style.display = el.getAttribute('data-lang') === next ? '' : 'none';
+    }
+  });
+}
+document.querySelectorAll('[data-lang="zh"]').forEach(function(el) {
+  if (!el.classList.contains('lang-label')) el.style.display = 'none';
+});
+</script>
+</div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Peng Zhe</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.6.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.6.0"></script><script src="/js/main.js?v=5.6.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/fireworks.min.js"></script><script id="canvas_nest" defer="defer" color="88,166,255" opacity="0.5" zIndex="-1" count="150" mobile="true" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-nest.min.js"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading Database</span></div><div class="local-search-input"><input placeholder="请输入关键字进行查找" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.6.0"></script></div></div></body></html>
