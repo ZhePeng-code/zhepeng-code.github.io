@@ -4,33 +4,6 @@
   
     
     <entry>
-      <title>某篇论文的 Benchmark 阅读笔记</title>
-      <link href="/2026/12/14/benchmark/"/>
-      <url>/2026/12/14/benchmark/</url>
-      
-        <content type="html"><![CDATA[<h2 id="Citation-and-official-links"><a href="#Citation-and-official-links" class="headerlink" title="Citation and official links"></a>Citation and official links</h2><ul><li>Paper:</li><li>Project &#x2F; code &#x2F; weights:</li></ul><h2 id="Goal-and-evaluation-tasks"><a href="#Goal-and-evaluation-tasks" class="headerlink" title="Goal and evaluation tasks"></a>Goal and evaluation tasks</h2><h2 id="Datasets-and-metrics"><a href="#Datasets-and-metrics" class="headerlink" title="Datasets and metrics"></a>Datasets and metrics</h2><h2 id="Baselines-and-reported-results"><a href="#Baselines-and-reported-results" class="headerlink" title="Baselines and reported results"></a>Baselines and reported results</h2><h2 id="My-reading-notes"><a href="#My-reading-notes" class="headerlink" title="My reading notes"></a>My reading notes</h2><p>Keep reported facts distinct from personal interpretation.</p>]]></content>
-      
-      
-      <categories>
-          
-          <category> benchmarks </category>
-          
-      </categories>
-      
-      
-        <tags>
-            
-            <tag> ultrasound </tag>
-            
-            <tag> benchmark </tag>
-            
-        </tags>
-      
-    </entry>
-    
-    
-    
-    <entry>
       <title>理解 MCP：一套标准化的工具箱与统一调用协议</title>
       <link href="/2026/07/24/understanding-mcp/"/>
       <url>/2026/07/24/understanding-mcp/</url>
@@ -56,19 +29,6 @@
             <tag> 学习笔记 </tag>
             
         </tags>
-      
-    </entry>
-    
-    
-    
-    <entry>
-      <title>Hello World</title>
-      <link href="/2026/07/18/hello-world/"/>
-      <url>/2026/07/18/hello-world/</url>
-      
-        <content type="html"><![CDATA[<p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p><h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/writing.html">Writing</a></p><h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/server.html">Server</a></p><h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/generating.html">Generating</a></p><h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>]]></content>
-      
-      
       
     </entry>
     
