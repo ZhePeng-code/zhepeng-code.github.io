@@ -1,0 +1,35 @@
+---
+import Layout from '../Layout.astro'
+import Rows from '../Rows.astro'
+import {entries,nav,date} from '../lib'
+export function getStaticPaths(){return ['research','reports','archives'].map(section=>({params:{section}}))}
+const {section}=Astro.params
+const title=nav[section]||'日期归档'
+const items=(await entries()).filter(({data:d})=>section==='archives'?d.type!=='cv':section==='research'?['research','datasets'].includes(d.type):d.type===section)
+const categories=new Set(items.map(e=>e.data.category))
+---
+<Layout title={title} section={section}>
+<section class="listing"><div class="eyebrow">RESEARCH HUB / {section.toUpperCase()}</div><h1>{title}</h1>
+{section==='reports'&&<p>记录每次与导师汇报的内容。</p>}
+{section==='research'&&<p>这里汇总所有已发布的研究笔记。类别由每篇 Markdown 笔记中的 category 设置。</p>}
+<div class="filters" data-pagefind-ignore>
+<select aria-label="分类" id="cat"><option value="">全部分类</option>{Array.from(categories).map(t=><option value={t}>{t}</option>)}</select>
+<select aria-label="标签" id="tag"><option value="">全部标签</option>{Array.from(new Set(items.flatMap(e=>e.data.tags))).map(t=><option>{t}</option>)}</select>
+<select aria-label="月份" id="date"><option value="">全部月份</option>{Array.from(new Set(items.map(e=>date(e.data.date).slice(0,7)))).map(t=><option>{t}</option>)}</select></div>
+<Rows items={items}/><p id="empty" data-pagefind-ignore hidden={!!items.length}>暂无符合条件的公开记录。</p>
+</section>
+<script>
+const q=new URLSearchParams(location.search),controls=Array.from(document.querySelectorAll('select'))
+function update(){
+ let total=0
+ document.querySelectorAll<HTMLElement>('.row').forEach(row=>{
+ row.hidden=!controls.every(s=>!s.value||(s.id==='tag'?JSON.parse(row.dataset.tags).includes(s.value):row.dataset[s.id]===s.value))
+ if(!row.hidden)total++
+ })
+ document.querySelector('#empty').hidden=!!total
+ const query=new URLSearchParams(controls.filter(s=>s.value).map(s=>[s.id,s.value]))
+ history.replaceState(null,'',query.size?'?'+query.toString():location.pathname)
+}
+for(const s of controls){s.value=q.get(s.id)||'';s.onchange=update}
+update()
+</script></Layout>

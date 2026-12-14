@@ -1,0 +1,13 @@
+---
+import Layout from '../Layout.astro'
+import {topics,email,github} from '../lib'
+---
+<Layout title="关于" section="about"><article class="listing prose">
+<div class="eyebrow">ABOUT</div><h1>Peng Zhe</h1>
+<p>我在这里记录医学超声与多模态人工智能研究，整理数据集、阅读笔记与实验方法。</p>
+<div class="tags">{topics.map(t=><span>{t}</span>)}</div>
+<h2>教育经历</h2><p>2026 – 2029　深圳大学 · 人工智能硕士（推免）<br/>2022 – 2026　吉首大学 · 软件工程本科</p>
+<h2>技术经历与学术成果</h2><p>机器人、计算机视觉与后端开发经历；详细背景与技能见双语简历。</p>
+<div class="actions"><a href="/resume-algo/">机器人与 AI →</a><a href="/resume-backend/">后端开发 →</a></div>
+<h2>联系方式</h2><a href={github}>GitHub ↗</a>　<a href={email}>{email.slice(7)}</a>
+</article></Layout>

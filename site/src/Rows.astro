@@ -1,0 +1,9 @@
+---
+import {href,date,minutes} from './lib'
+import {ArrowUpRight,Clock3} from '@lucide/astro'
+const {items}=Astro.props
+---
+{items.map(e=><a class="row" data-pagefind-ignore href={href(e)} data-tags={JSON.stringify(e.data.tags)} data-cat={e.data.category} data-date={date(e.data.date).slice(0,7)}>
+<div class="meta"><b>{e.data.category}</b>{date(e.data.date)}<span><Clock3 size={14}/>{minutes(e)} 分钟</span></div>
+<h3>{e.data.title}<ArrowUpRight size={18}/></h3>
+<p>{e.data.description}</p></a>)}

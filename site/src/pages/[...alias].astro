@@ -1,0 +1,9 @@
+---
+export function getStaticPaths(){
+ const routes={'archives/2026':'/archives/','archives/2026/07':'/archives/?date=2026-07','categories/技术笔记':'/research/','2026/07/24/understanding-mcp':'/research/'}
+ for(const t of ['MCP','AI','学习笔记','工具协议'])routes['tags/'+t]='/research/'
+ for(const id of ['2025/08/21/n0-paper','2025/08/22/sg-nav','2025/09/01/ppo'])routes[id]='/research/'
+ return Object.entries(routes).map(([alias,to])=>({params:{alias},props:{to}}))
+}
+---
+<!doctype html><html lang="zh-CN"><head><title>归档</title><meta charset="utf-8"/><meta name="robots" content="noindex"/><meta http-equiv="refresh" content={'0;url='+Astro.props.to}/></head><body><a href={Astro.props.to}>前往归档</a></body></html>

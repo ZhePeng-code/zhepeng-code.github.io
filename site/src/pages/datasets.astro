@@ -1,0 +1,38 @@
+---
+import Layout from '../Layout.astro'
+import {entries,datasets,fields} from '../lib'
+const list=datasets(await entries())
+---
+<Layout title="数据集与评测" section="datasets">
+<section class="listing wide"><div class="eyebrow">DATASETS & BENCHMARKS</div><h1>数据集与评测</h1>
+<p>医学超声图谱源自 <a href="https://github.com/TIanCat/open-medical-ultrasound-datasets">Open Medical Ultrasound Datasets ↗</a>，使用前请查阅原始许可。</p>
+<div class="filters"><input id="keyword" placeholder="名称、模态或任务" aria-label="搜索数据集"/>
+{['category','access_level'].map((key,i)=><select aria-label={fields[key]}><option value="">{i?'全部访问方式':'全部类别'}</option>{Array.from(new Set(list.map(d=>d[key]).filter(Boolean))).sort().map(v=><option>{v}</option>)}</select>)}
+<span id="count"></span></div>
+<p>勾选最多 3 条记录进行对比。</p>
+<div class="scroll"><table id="compare" hidden><tbody>{[['name','数据集'],...Object.entries(fields).slice(0,10)].map(([key,label])=><tr data-key={key}><th>{label}</th></tr>)}</tbody></table></div>
+<div data-pagefind-ignore>{list.map((d,i)=><div class="dataset" data-index={i}><input type="checkbox" aria-label={'对比 '+d.name}/><a href={'/datasets/'+d.id+'/'}><strong>{d.name}</strong><small>{d.category} · {d.modality_type} · {d.tasks}</small></a><small>{d.scale}</small></div>)}</div>
+</section>
+<script define:vars={{list}}>
+const rows=[...document.querySelectorAll('.dataset')],filters=document.querySelector('.filters'),[cat,access]=filters.querySelectorAll('select')
+filters.oninput=()=>{
+ let n=0
+ rows.forEach((row,i)=>{
+ const d=list[i]
+ row.hidden=(cat.value&&cat.value!==d.category)||(access.value&&access.value!==d.access_level)||!Object.values(d).join(' ').toLowerCase().includes(filters.querySelector('input').value.toLowerCase().trim())
+ if(!row.hidden)n++
+ })
+ document.querySelector('#count').textContent=n+' 条'
+}
+filters.oninput()
+const checks=rows.map(r=>r.querySelector('input'))
+checks.forEach(c=>c.onchange=()=>{
+ const chosen=list.filter((_,i)=>checks[i].checked)
+ checks.forEach(box=>box.disabled=!box.checked&&chosen.length>=3)
+ document.querySelector('#compare').hidden=!chosen.length
+ document.querySelectorAll('tr').forEach(tr=>{
+ tr.querySelectorAll('td').forEach(cell=>cell.remove())
+ chosen.forEach(d=>tr.insertCell().textContent=d[tr.dataset.key]||'—')
+ })
+})
+</script></Layout>

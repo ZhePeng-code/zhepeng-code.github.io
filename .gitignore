@@ -1,0 +1,10 @@
+node_modules/
+.astro/
+dist/
+.private/
+private/
+_drafts/
+.env*
+*.local
+*.log
+site/public/

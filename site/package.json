@@ -1,0 +1,28 @@
+{
+  "name": "site",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "node scripts/check.mjs && astro build && pagefind --site dist && node scripts/check.mjs dist",
+    "preview": "astro preview",
+    "dev": "astro dev"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@lucide/astro": "^1.91.0",
+    "astro": "^7.5.1",
+    "cheerio": "^1.2.0",
+    "csv-parse": "^7.0.3",
+    "katex": "^0.19.1",
+    "pagefind": "^1.6.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "yaml": "^2.9.1"
+  }
+}

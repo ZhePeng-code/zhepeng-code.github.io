@@ -1,0 +1,38 @@
+---
+import Layout from '../Layout.astro'
+import Rows from '../Rows.astro'
+import {render} from 'astro:content'
+import {entries,atlas,datasets,fields,nav,href,date,minutes} from '../lib'
+export async function getStaticPaths(){
+ const all=await entries()
+ return [...all.map(e=>({params:{path:href(e).slice(1,-1)},props:{e}})),...atlas.map(d=>({params:{path:'datasets/'+d.id},props:{item:d}}))]
+}
+const {e,item}=Astro.props
+const all=await entries(),section=e?.data.type||'datasets'
+const d=item||(section==='datasets'&&datasets(all).find(a=>a.id===e.id))
+const {Content,headings}=e?await render(e):{headings:[]}
+const toc=headings.filter(h=>h.depth<=3)
+const noteTypes=['research','datasets']
+const group=noteTypes.includes(section)?all.filter(a=>noteTypes.includes(a.data.type)):all.filter(a=>a.data.type===section)
+const i=group.findIndex(a=>a.id===e?.id)
+const related=e?all.filter(a=>a.id!==e.id&&(e.data.related.includes(a.id)||a.data.related.includes(e.id)||noteTypes.includes(a.data.type)&&a.data.tags.some(t=>e.data.tags.includes(t)))):[]
+const title=d?d.name:e.data.title
+const parent=section==='datasets'?'research':section
+---
+<Layout title={title} section={section==='cv'?'about':parent} description={d?d.full_name:e.data.description}>
+<div class:list={['reader',{wide:!toc.length||section==='cv'}]}>
+<article>
+<a href={section==='cv'?'/about/':'/'+parent+'/'}>← {nav[parent]||'关于'}</a>
+<h1>{title}</h1>
+{e&&<div class="meta"><b>{e.data.category}</b>{date(e.data.date)} · {minutes(e)} 分钟</div>}
+{d&&<><p>{d.full_name}</p><div class="actions">
+{(d.paper||d.paper_doi)&&<a href={d.paper||'https://doi.org/'+d.paper_doi}>论文 ↗</a>}
+{d.github&&<a href={d.github}>GitHub ↗</a>}{d.data_url&&<a href={d.data_url}>数据来源与下载 ↗</a>}</div>
+<dl>{Object.entries(fields).map(([key,label])=>d[key]&&<><dt>{label}</dt><dd>{d[key]}</dd></>)}</dl></>}
+{e&&<div class="prose"><Content/></div>}
+{e&&section!=='cv'&&<div class="tags">{e.data.tags.map(t=><a href={'/research/?tag='+encodeURIComponent(t)}>#{t}</a>)}</div>}
+{e&&noteTypes.includes(section)&&<div class="pager" data-pagefind-ignore>{group[i+1]&&<a href={href(group[i+1])}>上一篇 · {group[i+1].data.title}</a>}{group[i-1]&&<a href={href(group[i-1])}>下一篇 · {group[i-1].data.title}</a>}</div>}
+{related.length>0&&<section data-pagefind-ignore><h2>相关内容</h2><Rows items={related.slice(0,6)}/></section>}
+</article>
+{section!=='cv'&&toc.length>0&&<aside data-pagefind-ignore><strong>文章目录</strong>{toc.map(h=><a href={'#'+h.slug}>{h.text}</a>)}</aside>}
+</div></Layout>

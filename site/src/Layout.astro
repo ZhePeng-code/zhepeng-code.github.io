@@ -1,0 +1,55 @@
+---
+import '@fontsource-variable/inter/index.css'
+import 'katex/dist/katex.min.css'
+import './style.css'
+import {Search,Moon,Sun,Menu,X,Activity,Rss} from '@lucide/astro'
+import {nav,github} from './lib'
+const {title,section='',description='Peng Zhe 的个人研究主页，记录医学超声、多模态 AI、视觉语言模型与医学图像分割研究。'}=Astro.props
+---
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width"/>
+<title>{title} · Peng Zhe</title><meta name="description" content={description}/><meta name="author" content="Peng Zhe"/>
+<link rel="canonical" href={new URL(section==='404'?'/404.html':Astro.url.pathname,Astro.site)}/><link rel="icon" href="/img/avatar.svg"/>
+<link rel="alternate" type="application/rss+xml" href="/rss.xml"/>
+<script is:inline>document.documentElement.dataset.theme=localStorage.theme||'light'</script>
+</head><body>
+<header><div class="wrap bar"><a class="brand" href="/"><i><Activity size={23}/></i>Peng Zhe</a>
+<nav id="links">{Object.entries(nav).map(([id,label])=><a href={id?'/'+id+'/':'/'} aria-current={section===id?'page':undefined}>{label}</a>)}</nav>
+<div class="tools"><button id="find" aria-label="搜索"><Search size={18}/><kbd>/</kbd></button>
+<button id="theme" aria-label="切换深色模式"><Moon size={19}/><Sun size={19}/></button>
+<button id="menu" aria-expanded="false" aria-controls="links" aria-label="导航"><Menu/></button></div></div></header>
+<main class="wrap" data-pagefind-body={section==="404"?undefined:""}><slot/></main>
+<footer class="wrap"><span>© {new Date().getFullYear()} Peng Zhe</span><a href={github}>GitHub</a><a href="/rss.xml"><Rss size={15}/> RSS</a></footer>
+<dialog><div class="bar"><input type="search" placeholder="搜索笔记与数据集" aria-label="全文搜索"/><button aria-label="关闭"><X/></button></div><div id="results" aria-live="polite"></div></dialog>
+<script>
+const $=s=>document.querySelector(s)
+$('#menu').onclick=e=>e.currentTarget.setAttribute('aria-expanded',$('nav').classList.toggle('open'))
+$('#theme').onclick=()=>document.documentElement.dataset.theme=localStorage.theme=localStorage.theme==='dark'?'light':'dark'
+const dialog=$('dialog'),input=$('dialog input')
+$('#find').onclick=()=>{dialog.showModal();input.focus()}
+$('dialog button').onclick=()=>dialog.close()
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialog.open){e.preventDefault();dialog.close();return}if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.matches('input,textarea,select')){e.preventDefault();$('#find').click()}})
+let index,request=0
+input.oninput=async()=>{
+ const id=++request,q=input.value.trim(),out=$('#results')
+ out.textContent=q?'正在搜索…':''
+ if(!q)return
+ try{
+ const path='/pagefind/pagefind.js'
+ index??=await import(/* @vite-ignore */ path)
+ const {results}=await index.search(q)
+ const hits=await Promise.all(results.slice(0,40).map(r=>r.data()))
+ if(id!==request)return
+ out.textContent=hits.length?'':'没有匹配的公开内容'
+ for(const hit of hits){
+ const a=document.createElement('a'),p=document.createElement('small')
+ a.href=hit.url;a.textContent=hit.meta.title;p.innerHTML=hit.excerpt;a.append(p);out.append(a)
+ }
+ }catch{out.textContent='搜索索引不可用，请在生产预览中重试。'}
+}
+document.querySelectorAll('pre').forEach(pre=>{
+ const b=document.createElement('button');b.textContent='复制'
+ b.onclick=async()=>{await navigator.clipboard.writeText(pre.querySelector('code').textContent);b.textContent='已复制';setTimeout(()=>b.textContent='复制',1500)}
+ pre.append(b)
+})
+</script></body></html>

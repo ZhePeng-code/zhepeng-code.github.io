@@ -1,0 +1,17 @@
+---
+const seq=(n)=>Array.from({length:n+1},(_,i)=>i/n)
+function point(u,v){
+ const x=20+420*u+88*v
+ const z=112*Math.exp(-((u-.56)**2/.029+(v-.47)**2/.155))+44*Math.sin(10*u+4*v-1.9)*Math.sin(Math.PI*u)**.65+28*Math.sin(17*u-3*v)*Math.sin(Math.PI*u)
+ const y=174+109*v-32*u-z
+ return x.toFixed(2)+','+y.toFixed(2)
+}
+---
+<svg class="wave" viewBox="0 0 550 345" aria-hidden="true">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".92" fill="currentColor" opacity=".25"/></pattern></defs>
+<rect x="0" y="12" width="550" height="315" fill="url(#dots)"/>
+<g fill="none" stroke="currentColor">
+{seq(64).map(v=><polyline points={seq(160).map(u=>point(u,v)).join(' ')} stroke-width=".95" opacity={.45+.5*v}/>)}
+{seq(80).map(u=><polyline points={seq(64).map(v=>point(u,v)).join(' ')} stroke-width=".55" opacity=".45"/>)}
+{[[18,34],[530,34],[18,306],[530,306]].map(([x,y])=><path d={'M'+(x-5)+' '+y+'h10m-5 -5v10'}/>)}
+</g></svg>
