@@ -4,6 +4,33 @@
   
     
     <entry>
+      <title>某篇论文的 Benchmark 阅读笔记</title>
+      <link href="/2026/12/14/benchmark/"/>
+      <url>/2026/12/14/benchmark/</url>
+      
+        <content type="html"><![CDATA[<h2 id="Citation-and-official-links"><a href="#Citation-and-official-links" class="headerlink" title="Citation and official links"></a>Citation and official links</h2><ul><li>Paper:</li><li>Project &#x2F; code &#x2F; weights:</li></ul><h2 id="Goal-and-evaluation-tasks"><a href="#Goal-and-evaluation-tasks" class="headerlink" title="Goal and evaluation tasks"></a>Goal and evaluation tasks</h2><h2 id="Datasets-and-metrics"><a href="#Datasets-and-metrics" class="headerlink" title="Datasets and metrics"></a>Datasets and metrics</h2><h2 id="Baselines-and-reported-results"><a href="#Baselines-and-reported-results" class="headerlink" title="Baselines and reported results"></a>Baselines and reported results</h2><h2 id="My-reading-notes"><a href="#My-reading-notes" class="headerlink" title="My reading notes"></a>My reading notes</h2><p>Keep reported facts distinct from personal interpretation.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> benchmarks </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> ultrasound </tag>
+            
+            <tag> benchmark </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>理解 MCP：一套标准化的工具箱与统一调用协议</title>
       <link href="/2026/07/24/understanding-mcp/"/>
       <url>/2026/07/24/understanding-mcp/</url>

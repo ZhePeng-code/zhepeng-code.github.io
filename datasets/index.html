@@ -1,0 +1,835 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Datasets &amp; Benchmarks | Peng Zhe | Research Notes</title><meta name="author" content="Peng Zhe"><meta name="copyright" content="Peng Zhe"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0d0d0d"><meta name="description" content="Curated metadata for 106 medical ultrasound dataset resources with open, application, or controlled access. This catalog describes metadata only; it does not redistribute imaging data. Check provider">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Datasets &amp; Benchmarks">
+<meta property="og:url" content="https://zhepeng-code.github.io/datasets/index.html">
+<meta property="og:site_name" content="Peng Zhe | Research Notes">
+<meta property="og:description" content="Curated metadata for 106 medical ultrasound dataset resources with open, application, or controlled access. This catalog describes metadata only; it does not redistribute imaging data. Check provider">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://zhepeng-code.github.io/img/butterfly-icon.png">
+<meta property="article:author" content="Peng Zhe">
+<meta property="article:tag" content="research, medical ultrasound, multimodal AI, computer vision">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://zhepeng-code.github.io/img/butterfly-icon.png"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://zhepeng-code.github.io/datasets/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//fonts.googleapis.com" crossorigin=""/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.6.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&amp;display=swap" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Datasets & Benchmarks',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><link rel="stylesheet" href="/css/custom.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">3</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">6</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/research/"><i class="fa-fw fas fa-book-open"></i><span> Research</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-database"></i><span> Datasets &amp; Benchmarks</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/datasets/"><i class="fa-fw fas fa-database"></i><span> Datasets</span></a></li><li><a class="site-page child" href="/benchmarks/"><i class="fa-fw fas fa-list-check"></i><span> Benchmarks</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/experiments/"><i class="fa-fw fas fa-flask"></i><span> Experiments</span></a></div><div class="menus_item"><a class="site-page" href="/reports/"><i class="fa-fw fas fa-chart-line"></i><span> Reports</span></a></div><div class="menus_item"><a class="site-page" href="/notes/"><i class="fa-fw fas fa-book"></i><span> Notes</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-file-alt"></i><span> Resume</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/resume-algo/"><i class="fa-fw fas fa-robot"></i><span> Robotics &amp; AI</span></a></li><li><a class="site-page child" href="/resume-backend/"><i class="fa-fw fas fa-server"></i><span> Backend</span></a></li></ul></div></div></div></div><div class="page" id="body-wrap"><header class="not-top-img fixed" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Peng Zhe | Research Notes</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/research/"><i class="fa-fw fas fa-book-open"></i><span> Research</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-database"></i><span> Datasets &amp; Benchmarks</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/datasets/"><i class="fa-fw fas fa-database"></i><span> Datasets</span></a></li><li><a class="site-page child" href="/benchmarks/"><i class="fa-fw fas fa-list-check"></i><span> Benchmarks</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/experiments/"><i class="fa-fw fas fa-flask"></i><span> Experiments</span></a></div><div class="menus_item"><a class="site-page" href="/reports/"><i class="fa-fw fas fa-chart-line"></i><span> Reports</span></a></div><div class="menus_item"><a class="site-page" href="/notes/"><i class="fa-fw fas fa-book"></i><span> Notes</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-file-alt"></i><span> Resume</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/resume-algo/"><i class="fa-fw fas fa-robot"></i><span> Robotics &amp; AI</span></a></li><li><a class="site-page child" href="/resume-backend/"><i class="fa-fw fas fa-server"></i><span> Backend</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><h1 class="title-seo">Datasets &amp; Benchmarks</h1></header><main class="layout hide-aside" id="content-inner"><div id="page"><div class="page-title">Datasets &amp; Benchmarks</div><div class="container" id="article-container"><p>Curated metadata for 106 medical ultrasound dataset resources with open, application, or controlled access. This catalog describes metadata only; it does not redistribute imaging data. Check provider terms before access or reuse.</p>
+<p>Source records: <a target="_blank" rel="noopener" href="https://github.com/TIanCat/open-medical-ultrasound-datasets">Open Medical Ultrasound Dataset Atlas</a> (upstream metadata and MIT notice are preserved in this repository).</p>
+<div class="dataset-filters">
+<label for="dataset-search">Search </label><input id="dataset-search" type="search" placeholder="Name, anatomy, modality, task">
+<label for="dataset-category">Area </label><select id="dataset-category"><option value="">All areas</option><option value="animal">Animal</option><option value="brain">Brain</option><option value="breast">Breast</option><option value="cardiac">Cardiac</option><option value="kidney">Kidney</option><option value="liver &amp; gallbladder">Liver &amp; Gallbladder</option><option value="lung">Lung</option><option value="multi-anatomy">Multi-anatomy</option><option value="musculoskeletal">Musculoskeletal</option><option value="nerve">Nerve</option><option value="obstetrics">Obstetrics</option><option value="other">Other</option><option value="ovary">Ovary</option><option value="prostate">Prostate</option><option value="thyroid">Thyroid</option><option value="vessel">Vessel</option></select>
+<label for="dataset-access">Access </label><select id="dataset-access"><option value="">Any access</option><option value="open">Open</option><option value="application">Application</option><option value="controlled">Controlled</option></select>
+<span id="dataset-count" aria-live="polite"></span>
+</div>
+<ul class="dataset-list" id="dataset-list"><li data-category="breast" data-access="application" data-search="udiat / dataset b breast ultrasound dataset b breast breast lesion b-mode classification | segmentation images are from different women and may contain one or more lesions. the paper reports lesion delineations by experienced radiologists. the dataset is available through an application-based research-use workflow.">
+<div><a href="/datasets/0001/"><strong>UDIAT / Dataset B</strong></a> <span class="dataset-id">0001</span></div>
+<span class="dataset-summary">Breast · B-mode · patient=163, image=163 · classification, segmentation</span>
+<span class="dataset-access">application</span>
+</li>
+<li data-category="breast" data-access="open" data-search="oasbud open access series of breast ultrasonic data breast breast focal lesion rf classification | segmentation | grading | signal_analysis each lesion has two orthogonal rf acquisitions with paired binary roi masks. b-mode images are not stored directly but can be generated from the rf echoes. malignant lesions were histologically assessed by core-needle biopsy; some benign lesions were histologically assessed and the remainder were followed for two years. the two acquisitions from the same lesion should remain together when creating data splits.">
+<div><a href="/datasets/0002/"><strong>OASBUD</strong></a> <span class="dataset-id">0002</span></div>
+<span class="dataset-summary">Breast · RF · patient=78, lesion=100, acquisition=200 · classification, segmentation, grading, signal_analysis</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="breast" data-access="open" data-search="medical image database medical image database breast breast lesion b-mode segmentation | classification the associated paper evaluates 180 images from 180 patients and uses 15 additional database images for parameter tuning. the live website contains additional ultrasound, doppler, elastography, and ground-truth entries, but its catalog includes repeated or incompletely described records; therefore, the structured scale above follows the clearly defined paper cohort. the website delivers ground truth primarily as contour-overlaid images rather than a clearly documented bulk archive of binary masks.">
+<div><a href="/datasets/0003/"><strong>Medical Image Database</strong></a> <span class="dataset-id">0003</span></div>
+<span class="dataset-summary">Breast · B-mode · patient=180, image=195 · segmentation, classification</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="breast" data-access="open" data-search="stu-hospital stu-hospital breast breast lesion b-mode segmentation stu-hospital is the public repository name rather than a formal dataset name defined in the paper. the 42 images constitute an external test subset of the paper&#39;s larger test cohort. the released masks are grayscale expert-aggregation masks rather than consistently binary masks, and many mask dimensions differ from the released 128 x 128 ultrasound images. the repository does not provide patient-level metadata, per-image benign/malignant labels, a formal dataset license, or official preprocessing instructions.">
+<div><a href="/datasets/0004/"><strong>STU-Hospital</strong></a> <span class="dataset-id">0004</span></div>
+<span class="dataset-summary">Breast · B-mode · image=42, pair=42 · segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="breast" data-access="open" data-search="busi dataset of breast ultrasound images breast breast lesion b-mode classification | segmentation the dataset contains 780 images from 600 women. the widely used released-file distribution is 133 normal, 437 benign, and 210 malignant images. the original data in brief article contains an internal inconsistency in its class-count table, so the released-file distribution is used here. the mendeley record 10.17632/k8t3gnx9h6.1 is a later supplementary resource about busi data issues and is not treated as the original busi dataset source.">
+<div><a href="/datasets/0005/"><strong>BUSI</strong></a> <span class="dataset-id">0005</span></div>
+<span class="dataset-summary">Breast · B-mode · patient=600, image=780 · classification, segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="breast" data-access="open" data-search="breast lesion ultrasound video dataset breast lesion ultrasound video dataset breast breast lesion b-mode detection | classification the original paper does not assign a formal dataset name; busv, buv, and breastvid are aliases used in later literature or catalogs. the repository distributes extracted png frames grouped by video rather than conventional encoded video files. a 2023 repository correction identifies one duplicated/wrongly labelled video and four same-patient videos requiring label correction; revised global totals were not explicitly reported, so the scale and class distribution above retain the paper-reported values with this caveat.">
+<div><a href="/datasets/0006/"><strong>Breast lesion ultrasound video dataset</strong></a> <span class="dataset-id">0006</span></div>
+<span class="dataset-summary">Breast · B-mode · video=188, frame=25272 · detection, classification</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="breast" data-access="open" data-search="breast ultrasound image database breast ultrasound image database breast breast lesion b-mode classification | segmentation the dataset contains 232 breast lesions, including 109 benign and 123 malignant lesions. each lesion is represented by an original ultrasound image together with lesion-related annotation files on the official site. patient-level identifiers, an official train/validation/test split, and a formal dataset license are not provided. the paper lists fine-needle aspiration, core-needle biopsy, and open biopsy among the reference methods; therefore, the broad label &quot;histopathologically proven&quot; should be interpreted with caution because fine-needle aspiration is cytologic sampling.">
+<div><a href="/datasets/0007/"><strong>Breast Ultrasound Image Database</strong></a> <span class="dataset-id">0007</span></div>
+<span class="dataset-summary">Breast · B-mode · lesion=232, image=232 · classification, segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="breast" data-access="open" data-search="bus-bra bus-bra: a breast ultrasound dataset for assessing computer-aided diagnosis systems breast breast tumor b-mode classification | segmentation | detection | grading all images have corresponding lesion masks, and the released metadata also provide bounding boxes, pathology, histology, bi-rads categories, and standardized 5-fold and 10-fold cross-validation partitions. patient-level pathology counts are 722 benign and 342 malignant, whereas image-level counts are 1,268 benign and 607 malignant. one released bounding box does not exactly match its corresponding mask extent. the outer cross-validation folds keep images from the same patient together, while the separate inner-validation flags should be regenerated if fully patient-disjoint validation is required.">
+<div><a href="/datasets/0008/"><strong>BUS-BRA</strong></a> <span class="dataset-id">0008</span></div>
+<span class="dataset-summary">Breast · B-mode · patient=1064, image=1875 · classification, segmentation, detection, grading</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="breast" data-access="open" data-search="busi_whu busi_whu: breast cancer ultrasound image dataset breast breast tumor b-mode classification | segmentation | measurement version 3 contains 927 image-mask pairs. the patient_index field identifies 816 patients; image-level class counts are 560 benign and 367 malignant, while patient-level counts are 560 benign and 256 malignant. the release provides patient-linked morphology and size measurements but does not document the annotation procedure, diagnostic reference standard, or an official train/validation/test split. no dedicated peer-reviewed dataset paper was identified, so the mendeley data doi is recorded only under the data block and paper is set to null.">
+<div><a href="/datasets/0009/"><strong>BUSI_WHU</strong></a> <span class="dataset-id">0009</span></div>
+<span class="dataset-summary">Breast · B-mode · patient=816, image=927 · classification, segmentation, measurement</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="breast" data-access="application" data-search="tdsc-abus2023 tumor detection, segmentation and classification challenge on automated 3d breast ultrasound 2023 breast breast tumor b-mode classification | segmentation | detection the dataset contains 200 tumor-containing 3d abus cases. the official split is 100 training, 30 validation, and 70 test cases. the training data include nrrd volumes, voxel-level tumor masks, and benign/malignant labels. access requires a signed agreement and organizer approval, so file-level verification was not performed.">
+<div><a href="/datasets/0010/"><strong>TDSC-ABUS2023</strong></a> <span class="dataset-id">0010</span></div>
+<span class="dataset-summary">Breast · B-mode · case=200, volume=200 · classification, segmentation, detection</span>
+<span class="dataset-access">application</span>
+</li>
+<li data-category="breast" data-access="open" data-search="bus_uc bus_uc breast ultrasound dataset breast breast tumor ultrasound classification | segmentation the release contains 811 image-mask pairs, comprising 358 benign and 453 malignant images. the mendeley page states that the source images were obtained from ultrasound cases and were subsequently annotated by an experienced radiologist. patient identifiers, patient count, acquisition device, diagnostic reference standard, and an official split are not reported. one checked public mirror contains a one-pixel image-mask dimension mismatch for file 0319.png.">
+<div><a href="/datasets/0011/"><strong>BUS_UC</strong></a> <span class="dataset-id">0011</span></div>
+<span class="dataset-summary">Breast · Ultrasound · image=811, pair=811 · classification, segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="breast" data-access="open" data-search="bus-uclm bus-uclm: breast ultrasound lesion segmentation dataset breast breast lesion b-mode | color doppler classification | segmentation the dataset contains 683 images from 38 patients: 419 normal, 174 benign, and 90 malignant. some released images contain doppler information; the public metadata identify 37 doppler-marked records. version 3 is licensed under cc by 4.0, whereas version 1 used cc by-nc 3.0. the public v3 png files have dimensions of 856 x 606, while the paper reports 768 x 1024; this discrepancy remains unresolved. normal images have all-background masks.">
+<div><a href="/datasets/0012/"><strong>BUS-UCLM</strong></a> <span class="dataset-id">0012</span></div>
+<span class="dataset-summary">Breast · B-mode | Color Doppler · patient=38, image=683, pair=683 · classification, segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="breast" data-access="open" data-search="us3m multimodal breast ultrasound dataset us3m breast breast tumor b-mode | color doppler | elastography classification all 248 released patient folders contain all three ultrasound modalities. missing modalities in the tdf-net study are simulated experimentally rather than intrinsically absent from the public dataset. the release contains no segmentation masks, clinical-variable table, or official train/validation/test split.">
+<div><a href="/datasets/0013/"><strong>US3M</strong></a> <span class="dataset-id">0013</span></div>
+<span class="dataset-summary">Breast · B-mode | Color Doppler | Elastography · patient=248, image=1532 · classification</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="breast" data-access="controlled" data-search="aln-ultra early-stage breast cancer ultrasound dataset with paired images and videos for axillary lymph node metastasis prediction breast breast cancer ultrasound classification aln-ultra is described as paired ultrasound image/video data from 257 patients with early-stage breast cancer for axillary lymph node metastasis prediction. the current zenodo replacement record is publicly visible, but its files are restricted. exact image and video counts, file formats, detailed label schema, and official splits therefore cannot currently be verified. the original 2025 zenodo record was 10.5281/zenodo.15003119. the current live replacement page does not display an explicit license value in its rights section, so the license is recorded as null rather than inferred from earlier metadata.">
+<div><a href="/datasets/0014/"><strong>ALN-Ultra</strong></a> <span class="dataset-id">0014</span></div>
+<span class="dataset-summary">Breast · Ultrasound · patient=257 · classification</span>
+<span class="dataset-access">controlled</span>
+</li>
+<li data-category="breast" data-access="open" data-search="bus-cot a chain-of-thought reasoning breast ultrasound dataset covering all histopathology categories breast breast lesion b-mode | doppler | elastography classification | segmentation | grading | reasoning | report_generation bus-cot is an aggregate dataset constructed from peer-reviewed publications, existing public breast ultrasound datasets, and peer-reviewed online case repositories including radiopaedia and eurorad. it should therefore be counted as an aggregate resource rather than as a new primary acquisition family. bus-expert is the complete release, while bus-lesion is a curated subset. bus-lesion contains 5,163 images, including 2,694 benign and 2,469 malignant images, with 4,338 images in the released training split and 825 images in the released test split. the dataset paper reports five ultrasound device types. the figshare resource is openly available, but the dataset-specific license was not independently verified here; the article license should not be assumed to be the dataset license.">
+<div><a href="/datasets/0015/"><strong>BUS-CoT</strong></a> <span class="dataset-id">0015</span></div>
+<span class="dataset-summary">Breast · B-mode | Doppler | Elastography · patient=4838, lesion=11850, image=11439 · classification, segmentation, grading, reasoning, report_generation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="thyroid" data-access="open" data-search="ddti digital database of thyroid images thyroid thyroid nodule b-mode segmentation | grading the original paper uses several different counting conventions: it introduces 389 study cases, while the results section reports 347 ultrasound images from 299 patients. a widely used processed segmentation release contains 637 images. the atlas therefore records the original case count and the processed image count separately rather than treating them as equivalent. the database also contains diagnostic metadata including bethesda/pathology information, but these are not encoded here as a standardized classification task because the exact label mapping differs across public processed releases.">
+<div><a href="/datasets/0101/"><strong>DDTI</strong></a> <span class="dataset-id">0101</span></div>
+<span class="dataset-summary">Thyroid · B-mode · case=389, image=637 · segmentation, grading</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="thyroid" data-access="open" data-search="tn-scui2020 thyroid nodule segmentation and classification in ultrasound images 2020 thyroid thyroid nodule b-mode classification | segmentation the dataset was released for the miccai 2020 tn-scui challenge. each image is associated with a benign/malignant label and a detailed nodule delineation. the zenodo doi 10.5281/zenodo.3715942 identifies the accepted challenge design document rather than a peer-reviewed dataset paper or the image archive itself, so it is not entered under paper.doi or data.doi.">
+<div><a href="/datasets/0102/"><strong>TN-SCUI2020</strong></a> <span class="dataset-id">0102</span></div>
+<span class="dataset-summary">Thyroid · B-mode · image=4554 · classification, segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="thyroid" data-access="open" data-search="kfgnet dataset kfgnet thyroid ultrasound video dataset thyroid thyroid nodule b-mode detection | classification the full dataset contains 3,668 b-mode ultrasound videos. for key-frame localization, 23,219 frames were extracted to train a faster r-cnn-based nodule detector, and the 3,668 videos were split into 2,648 training, 504 validation, and 516 test videos. the paper reports a separate 244-video benign/malignant classification subset from the localization test cohort because the full label distribution was highly imbalanced. the repository provides the ultrasound data through baidu netdisk and does not state a formal dataset license. localization is represented by the frame-level bounding-box detection annotations rather than as a separate native task.">
+<div><a href="/datasets/0103/"><strong>KFGNet dataset</strong></a> <span class="dataset-id">0103</span></div>
+<span class="dataset-summary">Thyroid · B-mode · video=3668, frame=23219 · detection, classification</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="thyroid" data-access="open" data-search="tg3k thyroid gland 3k thyroid thyroid gland b-mode segmentation tg3k is not an independent clinical acquisition. gong et al. constructed it by extracting 2d frames from the 16 tracked 3d thyroid ultrasound records introduced by wunderling et al. (2017), retaining frames in which the thyroid gland occupies more than 6% of the image. the 2022 paper reports 3,585 retained images. some secondary resources report 3,583 frames; the atlas uses the count stated in the primary 2022 paper. tg3k is derived from the thyroid segmentation in ultrasonography dataset / 3dthyroid, which is cataloged as atlas entry 0109.">
+<div><a href="/datasets/0104/"><strong>TG3K</strong></a> <span class="dataset-id">0104</span></div>
+<span class="dataset-summary">Thyroid · B-mode · image=3585 · segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="thyroid" data-access="open" data-search="tn3k thyroid nodule 3k thyroid thyroid nodule b-mode segmentation tn3k contains 3,493 grayscale thyroid ultrasound images from 2,421 patients. samples were selected from more than 30,000 candidate images and may contain one or multiple nodules. the public release is intended for thyroid-nodule segmentation; a benign/malignant classification label should not be assumed for tn3k merely because some project code or related repositories contain classification utilities.">
+<div><a href="/datasets/0105/"><strong>TN3K</strong></a> <span class="dataset-id">0105</span></div>
+<span class="dataset-summary">Thyroid · B-mode · patient=2421, image=3493 · segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="thyroid" data-access="open" data-search="segthy segthy dataset thyroid thyroid gland b-mode | mri segmentation | measurement segthy contains two related cohorts totaling 214 participants. sub-dataset 1 contains 28 healthy volunteers with tracked 3d ultrasound and mri, whereas sub-dataset 2 contains 186 clinical thyroid patients with tracked 3d ultrasound. the associated plos one volumetry study focuses on the 28-volunteer cohort.">
+<div><a href="/datasets/0106/"><strong>SegThy</strong></a> <span class="dataset-id">0106</span></div>
+<span class="dataset-summary">Thyroid · B-mode | MRI · participant=214 · segmentation, measurement</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="thyroid" data-access="application" data-search="thyroid ultrasound cine-clip thyroid ultrasound cine-clip thyroid thyroid nodule b-mode segmentation | classification | grading the dataset contains 192 biopsy-confirmed thyroid nodules from 167 patients and 17,412 cine frames. in addition to radiologist-annotated nodule segmentations, it provides demographics, lesion size and location, acr ti-rads descriptors, and histopathological diagnoses. the associated paper was published in radiology: artificial intelligence with doi 10.1148/ryai.210174; the separate doi 10.71718/7m5n-rh16 identifies the dataset resource.">
+<div><a href="/datasets/0107/"><strong>Thyroid Ultrasound Cine-clip</strong></a> <span class="dataset-id">0107</span></div>
+<span class="dataset-summary">Thyroid · B-mode · patient=167, lesion=192, video=192, frame=17412 · segmentation, classification, grading</span>
+<span class="dataset-access">application</span>
+</li>
+<li data-category="thyroid" data-access="open" data-search="tn5000 tn5000: an ultrasound image dataset for thyroid nodule detection and classification thyroid thyroid nodule b-mode detection | classification tn5000 contains 5,000 b-mode thyroid nodule images selected from more than 30,000 candidate images. each image contains at least one discernible nodule and is distributed with pascal voc-compatible bounding-box annotations and benign/malignant labels confirmed by fna biopsy and pathological results. the official split is 3,500 training, 500 validation, and 1,000 test images.">
+<div><a href="/datasets/0108/"><strong>TN5000</strong></a> <span class="dataset-id">0108</span></div>
+<span class="dataset-summary">Thyroid · B-mode · image=5000 · detection, classification</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="thyroid" data-access="open" data-search="3dthyroid thyroid segmentation in ultrasonography dataset thyroid thyroid gland b-mode segmentation this is the original public 3d thyroid ultrasound resource introduced by wunderling et al. in 2017. it contains tracked 3d ultrasound records with expert thyroid-gland ground-truth segmentations. tg3k (0104) was subsequently derived from these recordings by extracting 2d frames and retaining frames in which the thyroid gland occupies more than 6% of the image area.">
+<div><a href="/datasets/0109/"><strong>3DThyroid</strong></a> <span class="dataset-id">0109</span></div>
+<span class="dataset-summary">Thyroid · B-mode · volume=16 · segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="obstetrics" data-access="open" data-search="hc18 head circumference 2018 challenge dataset fetus fetal head b-mode segmentation | measurement hc18 contains 1,334 fetal-head standard-plane images from 551 pregnant women. the 999-image training set includes expert-fitted ellipse outlines, pixel spacing, and head-circumference measurements in millimetres. the 335-image test set includes images and pixel spacing, while ellipse and hc ground truth are retained by the challenge organizers. the stable zenodo concept doi is 10.5281/zenodo.1322000; this record uses the current v2 doi 10.5281/zenodo.1327317.">
+<div><a href="/datasets/0201/"><strong>HC18</strong></a> <span class="dataset-id">0201</span></div>
+<span class="dataset-summary">Fetus · B-mode · patient=551, image=1334 · segmentation, measurement</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="obstetrics" data-access="open" data-search="fetal_planes_db fetal_planes_db: common maternal-fetal ultrasound images fetus and maternal cervix fetal abdomen | fetal brain | fetal femur | fetal thorax | maternal cervix b-mode standard_plane_classification the dataset contains 12,400 routinely acquired maternal-fetal ultrasound images from 1,792 patients and 2,087 studies. six top-level labels are provided, together with three fine-grained fetal-brain plane labels. patient id, ultrasound-machine id, operator id, and the patient-level train/test split used in the paper are included.">
+<div><a href="/datasets/0202/"><strong>FETAL_PLANES_DB</strong></a> <span class="dataset-id">0202</span></div>
+<span class="dataset-summary">Fetus and maternal cervix · B-mode · patient=1792, study=2087, image=12400 · standard_plane_classification</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="obstetrics" data-access="open" data-search="jnu-ifm jnu-ifm dataset for segmenting pubic symphysis-fetal head maternal pelvis and fetus pubic symphysis | fetal head b-mode classification | segmentation jnu-ifm contains 6,224 selected frames extracted from 78 intrapartum transperineal ultrasound videos from 51 pregnant women. the released data are organized as image sequences with per-frame segmentation masks and four frame-level visibility labels. although angle-of-progression estimation is a natural downstream use, an explicit aop ground-truth measurement is not treated here as a native annotation task.">
+<div><a href="/datasets/0203/"><strong>JNU-IFM</strong></a> <span class="dataset-id">0203</span></div>
+<span class="dataset-summary">Maternal pelvis and fetus · B-mode · patient=51, video=78, frame=6224 · classification, segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="obstetrics" data-access="open" data-search="african fetal standard plane dataset maternal fetal ultrasound planes from low-resource imaging settings in five african countries fetus fetal abdomen | fetal brain | fetal femur | fetal thorax b-mode standard_plane_classification this resource contains independently acquired fetal standard-plane images from five african clinical centres and is therefore treated as a primary multi-centre acquisition. the associated study evaluates cross-country generalisation and transfer learning using fetal_planes_db (atlas id 0202) as a high-resource source domain, but domain adaptation is not encoded as a native dataset task because the direct supervision consists of fetal-plane labels. the public zenodo metadata currently does not expose a clear dataset-specific license, so license is left null rather than inferred from the article.">
+<div><a href="/datasets/0204/"><strong>African Fetal Standard Plane Dataset</strong></a> <span class="dataset-id">0204</span></div>
+<span class="dataset-summary">Fetus · B-mode · patient=125, image=450 · standard_plane_classification</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="obstetrics" data-access="open" data-search="fpus23 fpus23: an ultrasound fetus phantom dataset fetal phantom fetal head | fetal abdomen | fetal arms | fetal legs b-mode standard_plane_classification | classification | detection fpus23 is a non-human fetal-phantom dataset. diagnostic-plane labels cover 5,265 images, fetal-orientation labels cover all 15,728 images, fetal-anatomy labels cover 9,317 images, and bounding-box annotations cover 9,455 images. the github repository itself carries an mit license, while the linked source-image archive is hosted separately on google drive; because the image-archive license is not stated independently on the data page, access.license is left null.">
+<div><a href="/datasets/0205/"><strong>FPUS23</strong></a> <span class="dataset-id">0205</span></div>
+<span class="dataset-summary">Fetal phantom · B-mode · image=15728 · standard_plane_classification, classification, detection</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="obstetrics" data-access="open" data-search="fetal abdominal structures segmentation dataset fetal abdominal structures segmentation dataset using ultrasonic images fetus fetal abdominal aorta | intrahepatic umbilical vein | fetal stomach | fetal liver b-mode segmentation the official mendeley record describes a cohort of 169 term pregnancies and nearly 1,500 fetal abdominal-circumference images. public reuse studies report 1,588 released images. images were originally stored in dicom, converted to png, and annotated in 3d slicer. the dataset does not define a native classification task or a dedicated peer-reviewed dataset paper.">
+<div><a href="/datasets/0206/"><strong>Fetal Abdominal Structures Segmentation Dataset</strong></a> <span class="dataset-id">0206</span></div>
+<span class="dataset-summary">Fetus · B-mode · patient=169, image=1588 · segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="obstetrics" data-access="open" data-search="acouslic-ai abdominal circumference operator-agnostic ultrasound measurement in low-income countries using artificial intelligence fetus fetal abdomen b-mode localization | segmentation | measurement the complete challenge contains 592 cases: 300 public training/development, 10 hidden validation, and 282 hidden test cases. only the 300-case training set is distributed through zenodo. version 1.1 corrects circumference measurements that were too large by a factor of two in version 1.0.">
+<div><a href="/datasets/0207/"><strong>ACOUSLIC-AI</strong></a> <span class="dataset-id">0207</span></div>
+<span class="dataset-summary">Fetus · B-mode · case=300, frame=252000 · localization, segmentation, measurement</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="obstetrics" data-access="open" data-search="psfhs psfhs: intrapartum ultrasound image dataset for ai-based segmentation of pubic symphysis and fetal head maternal pelvis pubic symphysis | fetal head b-mode segmentation psfhs provides image/ground-truth-mask pairs only. the scientific data paper demonstrates that angle of progression (aop) can be calculated from the final ps/fh segmentation masks and reports an average aop of 98.33° ± 21.11°, but the public zenodo archive contains the images and segmentation labels rather than a separate aop ground-truth table. aop measurement is therefore treated as a derived use rather than a native dataset task.">
+<div><a href="/datasets/0208/"><strong>PSFHS</strong></a> <span class="dataset-id">0208</span></div>
+<span class="dataset-summary">Maternal pelvis · B-mode · patient=1124, image=1358 · segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="obstetrics" data-access="open" data-search="focus focus: four-chamber ultrasound image dataset for fetal cardiac biometric measurement fetus fetal heart | fetal thorax b-mode segmentation | detection | measurement focus was constructed from the public fetal_planes_db resource and adds fetal-heart and thoracic ellipse annotations, dota-format rotated boxes, segmentation masks, and biometric information. it is therefore classified as a derived dataset with parent 0202 rather than as an independent primary acquisition family. no dedicated peer-reviewed dataset paper was identified.">
+<div><a href="/datasets/0209/"><strong>FOCUS</strong></a> <span class="dataset-id">0209</span></div>
+<span class="dataset-summary">Fetus · B-mode · patient=217, image=300 · segmentation, detection, measurement</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="obstetrics" data-access="open" data-search="maternal-fetal ultrasound video dataset maternal-fetal ultrasound video dataset for end-to-end intrapartum biometry and multi-task learning maternal pelvis pubic symphysis | fetal head b-mode standard_plane_classification | segmentation | landmark_detection | measurement the public dataset was released on zenodo in 2025 and subsequently described in scientific data in 2026. it contains 774 videos from 774 pregnant women across three institutions and devices. landmark coordinates and derived aop/hsd parameters are stored in landmark.json files, so biometry is treated as a native annotation task. the paper title contains the published spelling &quot;ultrasouno&quot;.">
+<div><a href="/datasets/0210/"><strong>Maternal-Fetal Ultrasound Video Dataset</strong></a> <span class="dataset-id">0210</span></div>
+<span class="dataset-summary">Maternal pelvis · B-mode · patient=774, video=774, frame=68106 · standard_plane_classification, segmentation, landmark_detection, measurement</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="cardiac" data-access="open" data-search="camus camus heart apical two-chamber view | apical four-chamber view | left ventricle | left atrium b-mode segmentation | measurement | quality_assessment camus contains 2d echocardiographic sequences from 500 patients in apical two- and four-chamber views. expert annotations are provided at end diastole and end systole. the structured tasks encode the native segmentation, cardiac-function measurement, and image-quality annotations rather than the broader downstream analyses that can be derived from them.">
+<div><a href="/datasets/0301/"><strong>CAMUS</strong></a> <span class="dataset-id">0301</span></div>
+<span class="dataset-summary">Heart · B-mode · patient=500 · segmentation, measurement, quality_assessment</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="cardiac" data-access="application" data-search="echonet-dynamic echonet-dynamic heart left ventricle | apical four-chamber view b-mode segmentation | measurement echonet-dynamic contains 10,030 apical four-chamber echocardiography videos from 10,030 individuals. cardiac-cycle analysis is a downstream use of the cine data, whereas the native released supervision is represented here by left-ventricular tracings and cardiac-function measurements.">
+<div><a href="/datasets/0302/"><strong>EchoNet-Dynamic</strong></a> <span class="dataset-id">0302</span></div>
+<span class="dataset-summary">Heart · B-mode · subject=10030, video=10030 · segmentation, measurement</span>
+<span class="dataset-access">application</span>
+</li>
+<li data-category="cardiac" data-access="open" data-search="echocp echocp heart patent foramen ovale | cardiac chambers b-mode | ceus classification | grading | segmentation echocp contains 60 contrast transthoracic echocardiography videos from 30 patients, with two videos per patient. the released supervision supports pfo diagnosis, pfo grading, and sparse cardiac-chamber segmentation. contrast-bubble video analysis is treated as a use of these annotations rather than as a separate native task.">
+<div><a href="/datasets/0303/"><strong>EchoCP</strong></a> <span class="dataset-id">0303</span></div>
+<span class="dataset-summary">Heart · B-mode | CEUS · patient=30, video=60 · classification, grading, segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="cardiac" data-access="application" data-search="tmed-2 tufts medical echocardiogram dataset 2 heart aortic stenosis | cardiac views b-mode classification tmed-2 includes a fully labeled cohort together with additional view-only and unlabeled image sets. semi-supervised learning is a benchmark paradigm enabled by the resource rather than a native annotation task, so it is not encoded in tasks. the two native supervised label sets are aortic-stenosis severity and cardiac-view classification.">
+<div><a href="/datasets/0304/"><strong>TMED-2</strong></a> <span class="dataset-id">0304</span></div>
+<span class="dataset-summary">Heart · B-mode · patient=577, study=599, image=17270, image=26596 · classification</span>
+<span class="dataset-access">application</span>
+</li>
+<li data-category="cardiac" data-access="application" data-search="echonet-lvh echonet-lvh heart left ventricle | interventricular septum | left-ventricular posterior wall b-mode measurement echonet-lvh contains 12,000 labeled echocardiography videos. left-ventricular hypertrophy phenotyping is derived from the released cardiac measurements and calculations, so the native task is represented as measurement rather than as a separate free-text regression or phenotyping task.">
+<div><a href="/datasets/0305/"><strong>EchoNet-LVH</strong></a> <span class="dataset-id">0305</span></div>
+<span class="dataset-summary">Heart · B-mode · video=12000 · measurement</span>
+<span class="dataset-access">application</span>
+</li>
+<li data-category="cardiac" data-access="open" data-search="cardiacuda / cardiacudc cardiacuda / cardiacudc heart left ventricle | right ventricle | pulmonary artery | cardiac chambers b-mode segmentation the associated paper describes 992 videos across two sites, while the publicly visible kaggle package currently exposes only the a4c subset. unsupervised domain adaptation and cross-center generalization are experimental paradigms rather than native dataset tasks; the released supervision itself is cardiac-structure segmentation.">
+<div><a href="/datasets/0306/"><strong>CardiacUDA / CardiacUDC</strong></a> <span class="dataset-id">0306</span></div>
+<span class="dataset-summary">Heart · B-mode · video=992, patient=~100 · segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="cardiac" data-access="application" data-search="echonet-pediatric echonet-pediatric heart pediatric left ventricle b-mode segmentation | measurement echonet-pediatric contains 7,643 labeled pediatric echocardiography videos. the released supervision consists of expert left-ventricular tracings and cardiac-function measurements. pediatric cardiac-function assessment is therefore represented by segmentation and measurement rather than a separate free-text task.">
+<div><a href="/datasets/0307/"><strong>EchoNet-Pediatric</strong></a> <span class="dataset-id">0307</span></div>
+<span class="dataset-summary">Heart · B-mode · video=7643 · segmentation, measurement</span>
+<span class="dataset-access">application</span>
+</li>
+<li data-category="cardiac" data-access="open" data-search="cactus cactus cardiac phantom cardiac views | ultrasound image quality b-mode classification | quality_assessment cactus contains 37,736 cardiac-phantom ultrasound images with cardiac-view labels and image-quality grades. these are encoded as classification and quality-assessment tasks; the phantom origin is retained explicitly under anatomy.">
+<div><a href="/datasets/0308/"><strong>CACTUS</strong></a> <span class="dataset-id">0308</span></div>
+<span class="dataset-summary">Cardiac phantom · B-mode · image=37736 · classification, quality_assessment</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="cardiac" data-access="controlled" data-search="mimic-iv-echo mimic-iv-echo heart cardiac chambers | systolic function | diastolic function | cardiac valves | aorta and great vessels | doppler hemodynamics b-mode | m-mode | color doppler | spectral doppler measurement mimic-iv-echo v1.0.1 contains 206,488 echocardiography studies from 91,372 patients. the dicom subset contains 524,137 files from 7,228 transthoracic echocardiography studies and 4,572 patients. the resource links echocardiographic imaging and structured measurements to mimic-iv. representation learning, view analysis, and multimodal clinical research are important downstream uses, but the native structured supervision recorded here is measurement metadata.">
+<div><a href="/datasets/0309/"><strong>MIMIC-IV-Echo</strong></a> <span class="dataset-id">0309</span></div>
+<span class="dataset-summary">Heart · B-mode | M-mode | Color Doppler | Spectral Doppler · study=206488, patient=91372, file=524137, study=7228, patient=4572 · measurement</span>
+<span class="dataset-access">controlled</span>
+</li>
+<li data-category="lung" data-access="open" data-search="pocus dataset for covid-19 detection a lung ultrasound dataset for covid-19 detection lung pulmonary pathologies b-mode classification | grading | segmentation the stable paper release contains 261 recordings from 216 patients: 202 videos and 59 static images. it contains 92 covid-19, 73 bacterial-pneumonia, 90 healthy, and 6 non-covid viral-pneumonia recordings assembled from 41 sources. the continuously updated metadata currently lists more source records than the stable paper release, so the structured scale above follows the stable 261-record release. disease labels and visible lung-ultrasound patterns were reviewed by medical experts. four-level severity scores were later added for 136 videos. the optional uninformative class is an auxiliary out-of-distribution resource rather than a core diagnostic class. patient- or video-level splitting is required to prevent frame-level data leakage.">
+<div><a href="/datasets/0401/"><strong>POCUS Dataset for COVID-19 Detection</strong></a> <span class="dataset-id">0401</span></div>
+<span class="dataset-summary">Lung · B-mode · patient=216, video=202, image=59, record=261 · classification, grading, segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="lung" data-access="open" data-search="covidx-us covidx-us open-access lung ultrasound benchmark dataset lung pulmonary infections | other lung conditions b-mode classification | grading the repository reports 242 videos and 29,651 processed frames. the published paper describes a different version snapshot with 173 videos and 21,570 frames from 147 patients, while repository history associates the larger 242-video collection with an earlier benchmark version and later adds luss metadata. repository masks remove embedded text and symbols and are not anatomical segmentation labels, so segmentation is not encoded as a native task. the repository does not host the original videos; scripts retrieve media from multiple external public sources.">
+<div><a href="/datasets/0402/"><strong>COVIDx-US</strong></a> <span class="dataset-id">0402</span></div>
+<span class="dataset-summary">Lung · B-mode · video=242, frame=29651 · classification, grading</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="lung" data-access="open" data-search="luss_phantom lung ultrasound covid phantom dataset used for training a machine learning model lung phantom ribs | pleural line | a-lines | b-lines | b-line confluence b-mode segmentation the dataset contains 564 manually annotated frames generated from two-second cine loops acquired from a covid-19 lung-ultrasound training phantom using multiple diagnostic ultrasound systems. five annotators labelled 100 images each and a senior sonographer labelled another 64 images. b-line artefact quantification is a downstream use derived from the segmentation masks rather than a separate native annotation task. no patient data are included. the separate clinical transfer-learning dataset described in the paper is available only upon request and is outside this public resource.">
+<div><a href="/datasets/0403/"><strong>LUSS_phantom</strong></a> <span class="dataset-id">0403</span></div>
+<span class="dataset-summary">Lung phantom · B-mode · image=564 · segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="lung" data-access="open" data-search="lung ultrasound images for automated ai-based lung disease classification a dataset of lung ultrasound images for automated ai-based lung disease classification lung pulmonary conditions b-mode classification the dataset contains 1,062 images from 149 ugandan patients: 338 images from 27 patients classified as probably covid-19, 362 images from 67 patients with other lung disease, and 362 images from 55 healthy-lung patients. the patient-level split contains 723 training, 198 validation, and 141 test images. mendeley version 2 adds the original unprocessed data together with processing, cleaning, and sorting scripts.">
+<div><a href="/datasets/0404/"><strong>Lung Ultrasound Images for Automated AI-based Lung Disease Classification</strong></a> <span class="dataset-id">0404</span></div>
+<span class="dataset-summary">Lung · B-mode · patient=149, image=1062 · classification</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="lung" data-access="open" data-search="pocus lus datasets pocus lung ultrasound datasets lung pulmonary conditions b-mode classification this resource contains only 10 static images: six covid-19, three bacterial-pneumonia, and one normal image, associated with eight distinct patient/source ids. file-level verification showed that all 10 images are byte-identical to same-named files in atlas dataset 0401. it is therefore recorded as an exact subset of 0401 rather than as an independent derivative. the figshare record itself contains no provenance statement, label table, patient metadata, selection criteria, bounding boxes, or segmentation masks.">
+<div><a href="/datasets/0405/"><strong>POCUS LUS Datasets</strong></a> <span class="dataset-id">0405</span></div>
+<span class="dataset-summary">Lung · B-mode · patient=8, image=10 · classification</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="lung" data-access="open" data-search="pu2756 a pulmonary ultrasound dataset for tumor segmentation and classification lung peripheral pulmonary tumor b-mode classification | segmentation pu2756 contains 2,756 b-mode pulmonary-ultrasound images from 2,756 unique patients, with one image per patient: 1,755 malignant and 1,001 benign. expert annotations include pixel-level pulmonary-tumor masks, while benign/malignant labels are confirmed through biopsy pathology. the public figshare v1 record provides images.zip, masks.zip, and five_fold_split.xlsx. the five-fold partition is retained in the release metadata but is not encoded as a single train/validation/test split in this atlas entry.">
+<div><a href="/datasets/0406/"><strong>PU2756</strong></a> <span class="dataset-id">0406</span></div>
+<span class="dataset-summary">Lung · B-mode · patient=2756, image=2756 · classification, segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="liver &amp; gallbladder" data-access="open" data-search="fatty liver ultrasound dataset of b-mode fatty liver ultrasound images liver hepatic steatosis b-mode classification | measurement the dataset contains ten consecutive 434 x 636 b-mode frames from each of 55 severely obese patients. wedge-biopsy steatosis percentage is provided as the reference standard. because the continuous biopsy percentage is available, the former free-text &quot;regression&quot; task is represented as a native measurement task rather than as a separate research paradigm.">
+<div><a href="/datasets/0501/"><strong>Fatty Liver Ultrasound</strong></a> <span class="dataset-id">0501</span></div>
+<span class="dataset-summary">Liver · B-mode · patient=55, image=550 · classification, measurement</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="liver &amp; gallbladder" data-access="open" data-search="b-mode-and-ceus-liver ultrasound data of a variety of liver masses liver focal liver mass b-mode | ceus classification the complete version 2 contains 120 studies, 120 series, and 1,859 dicom instances totaling 272.16 gb. clinical diagnosis, treatment, and follow-up data are provided. lesion characterization reference standards include pathology and contrast-enhanced cross-sectional imaging. treatment-response reference standards are available for many hcc cases, but no single standardized treatment-response label schema is documented here, so treatment-response assessment and temporal analysis are treated as downstream uses rather than separate native tasks. no consistent bounding-box or pixel-wise lesion annotations are released.">
+<div><a href="/datasets/0502/"><strong>B-mode-and-CEUS-Liver</strong></a> <span class="dataset-id">0502</span></div>
+<span class="dataset-summary">Liver · B-mode | CEUS · study=120, series=120, file=1859 · classification</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="liver &amp; gallbladder" data-access="open" data-search="annotated ultrasound liver images annotated ultrasound liver images liver liver | liver mass | ultrasound scan region b-mode classification | segmentation the public release contains exactly 735 jpg images: 435 malignant, 200 benign, and 100 normal. it is an annotated public subset associated with a larger study of 50,063 images and video frames from 11,468 patients; the full study cohorts are not publicly included here. detection is a possible downstream use of the polygon annotations, but no independent bounding-box annotation is released, so detection is not encoded as a native task.">
+<div><a href="/datasets/0503/"><strong>Annotated Ultrasound Liver Images</strong></a> <span class="dataset-id">0503</span></div>
+<span class="dataset-summary">Liver · B-mode · image=735 · classification, segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="liver &amp; gallbladder" data-access="application" data-search="gbcu gallbladder cancer ultrasound dataset gallbladder gallbladder | gallbladder pathology | adjacent liver region b-mode classification | detection gbcu contains 1,255 b-mode gallbladder ultrasound images from 218 patients. no pixel-wise segmentation masks are provided; the spatial supervision consists of expert bounding boxes. access is application-based under the custom gbcu license agreement.">
+<div><a href="/datasets/0504/"><strong>GBCU</strong></a> <span class="dataset-id">0504</span></div>
+<span class="dataset-summary">Gallbladder · B-mode · patient=218, image=1255 · classification, detection</span>
+<span class="dataset-access">application</span>
+</li>
+<li data-category="liver &amp; gallbladder" data-access="application" data-search="gbusv gallbladder ultrasound video dataset gallbladder gallbladder pathology b-mode classification the original release contains 64 videos and 15,800 frames. videos contain 43-888 frames and were resized to 360 x 480 pixels. the current application agreement is labeled gbusv v2.0, whereas the project page still documents the original 64-video release. self-supervised representation learning is the research paradigm used in the associated paper rather than a native dataset task, so only video-level classification is encoded under tasks.">
+<div><a href="/datasets/0505/"><strong>GBUSV</strong></a> <span class="dataset-id">0505</span></div>
+<span class="dataset-summary">Gallbladder · B-mode · video=64, frame=15800 · classification</span>
+<span class="dataset-access">application</span>
+</li>
+<li data-category="liver &amp; gallbladder" data-access="open" data-search="liver_ultrasound liver_ultrasound computer vision project liver hepatic structures | adjacent abdominal structures b-mode detection version v11 contains 400 images with a 220/120/60 train/validation/test split. patient count, acquisition source, annotator details, diagnostic reference standards, and the semantics of several abbreviated detection classes are not documented. verification is therefore marked partial even though the public project structure and counts are available.">
+<div><a href="/datasets/0506/"><strong>liver_ultrasound</strong></a> <span class="dataset-id">0506</span></div>
+<span class="dataset-summary">Liver · B-mode · image=400 · detection</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="liver &amp; gallbladder" data-access="open" data-search="behsof behsof - advanced non-alcoholic fatty liver dataset with clinical metadata and ultrasound images for deep learning models liver non-alcoholic fatty liver disease ultrasound | elastography grading | measurement behsof contains 113 participants: 18 from taleghani hospital and 95 from behbood clinic. clinical data include demographics, anthropometric measurements, blood tests, cap score, elasticity/e score, and fibroscan results. the original free-text tasks &quot;regression&quot; and &quot;multimodal prediction&quot; are downstream modeling formulations; the native structured supervision is represented here as grading and measurement metadata.">
+<div><a href="/datasets/0507/"><strong>BEHSOF</strong></a> <span class="dataset-id">0507</span></div>
+<span class="dataset-summary">Liver · Ultrasound | Elastography · participant=113, image=1669 · grading, measurement</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="liver &amp; gallbladder" data-access="application" data-search="saudi nafld liver ultrasound dataset large annotated ultrasound dataset of non-alcoholic fatty liver from saudi hospitals for analysis and applications liver non-alcoholic fatty liver disease b-mode | color doppler grading the dataset contains 10,352 standardized 768 x 1024 png images from 384 patients: 8,772 grayscale and 1,580 color images. full-image labels are based on corresponding liver-biopsy results. no bounding boxes, segmentation masks, patient ids, examination dates, raw nas scores, or biopsy reports are released. the osf files were not directly accessible during verification, so verification remains partial.">
+<div><a href="/datasets/0508/"><strong>Saudi NAFLD Liver Ultrasound Dataset</strong></a> <span class="dataset-id">0508</span></div>
+<span class="dataset-summary">Liver · B-mode | Color Doppler · patient=384, image=10352 · grading</span>
+<span class="dataset-access">application</span>
+</li>
+<li data-category="liver &amp; gallbladder" data-access="open" data-search="smc-lud samsung medical center liver ultrasound dataset liver focal liver lesion b-mode classification smc-lud contains 5,385 anonymized images from 1,021 patients: 2,716 hcc images from 600 patients and 2,669 hemangioma images from 421 patients. hcc metadata include tumor size and uicc/ajcc pt stages. clean and caliper image subsets are provided; no segmentation masks are reported. figshare displays cc by 4.0, while the repository and paper additionally impose a non-commercial research-only restriction, which is recorded explicitly under access.">
+<div><a href="/datasets/0509/"><strong>SMC-LUD</strong></a> <span class="dataset-id">0509</span></div>
+<span class="dataset-summary">Liver · B-mode · patient=1021, image=5385 · classification</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="liver &amp; gallbladder" data-access="open" data-search="ad-magnet liver ultrasound dataset ad-magnet liver ultrasound dataset liver liver parenchyma | benign liver lesion | malignant liver lesion ultrasound classification this dataset accompanies ad-magnet (agent-driven multimodal graph attention network), a system for automated liver ultrasound diagnosis. the public release contains ultrasound image data and supports three-class normal/benign/malignant classification. the mendeley description explicitly reports an 18,000-image held-out test set and also refers to metadata features and labelled image paths for multimodal and transfer-learning use. the atlas does not assume that 18,000 is the total size of the complete public release, because the source describes it specifically as a held-out test set. accordingly, the overall image count is left null until the full file inventory is independently reconciled. the source page does not explicitly identify a specific ultrasound imaging mode such as b-mode, so modality.type is conservatively recorded as ultrasound rather than inferring a more specific mode. no dedicated peer-reviewed dataset paper was identified from the current mendeley record, so paper is set to null.">
+<div><a href="/datasets/0510/"><strong>AD-MAGNet Liver Ultrasound Dataset</strong></a> <span class="dataset-id">0510</span></div>
+<span class="dataset-summary">Liver · Ultrasound · image=unknown · classification</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="musculoskeletal" data-access="open" data-search="luminous luminous database: lumbar multifidus muscle segmentation from ultrasound images musculoskeletal lumbar multifidus muscle | left lumbar multifidus at l5 | right lumbar multifidus at l5 b-mode segmentation luminous contains 109 subject datasets with left- and right-sided lumbar multifidus ultrasound images acquired at l5 in prone and standing positions. cross-sectional area and echo-intensity quantification can be derived from the images and masks, but the native released supervision is muscle segmentation, so those analyses are not encoded as separate tasks.">
+<div><a href="/datasets/0601/"><strong>LUMINOUS</strong></a> <span class="dataset-id">0601</span></div>
+<span class="dataset-summary">Musculoskeletal · B-mode · subject=109 · segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="musculoskeletal" data-access="open" data-search="deepmtj test set deepmtj test set musculoskeletal lateral gastrocnemius muscle-tendon junction | medial gastrocnemius muscle-tendon junction b-mode localization the public deepmtj test set contains 1,344 b-mode ultrasound images acquired with three ultrasound systems. ground truth is defined from four specialist annotations. the associated study evaluates mtj tracking and cross-device generalization, but the released annotation itself is per-image mtj localization; tracking and benchmark generalization are therefore not encoded as separate native tasks.">
+<div><a href="/datasets/0602/"><strong>deepMTJ test set</strong></a> <span class="dataset-id">0602</span></div>
+<span class="dataset-summary">Musculoskeletal · B-mode · image=1344 · localization</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="musculoskeletal" data-access="open" data-search="fallmud fallmud musculoskeletal lower-leg muscle | muscle fascicle | aponeurosis b-mode segmentation fallmud contains 812 b-mode ultrasound images and combines two earlier image sets with complementary fascicle and aponeurosis masks. it is therefore recorded as an aggregate resource rather than a new independent acquisition. muscle-architecture quantification is a downstream use derived from these segmentation masks and is not encoded as a separate native task.">
+<div><a href="/datasets/0603/"><strong>FALLMUD</strong></a> <span class="dataset-id">0603</span></div>
+<span class="dataset-summary">Musculoskeletal · B-mode · image=812 · segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="musculoskeletal" data-access="application" data-search="tus-rec2024 tus-rec2024: trackerless ultrasound reconstruction challenge 2024 musculoskeletal forearm | freehand ultrasound scan geometry b-mode pose_estimation | registration | reconstruction tus-rec2024 contains 2,040 freehand forearm ultrasound scans from 85 healthy volunteers. the native supervision consists of synchronized per-frame 4x4 spatial transformations. these support relative-pose estimation, spatial registration, and trackerless 3d reconstruction, which are retained as the three native technical tasks.">
+<div><a href="/datasets/0604/"><strong>TUS-REC2024</strong></a> <span class="dataset-id">0604</span></div>
+<span class="dataset-summary">Musculoskeletal · B-mode · participant=85, scan=2040 · pose_estimation, registration, reconstruction</span>
+<span class="dataset-access">application</span>
+</li>
+<li data-category="musculoskeletal" data-access="open" data-search="machine learning-driven heckmatt grading in fshd machine learning-driven heckmatt grading in fshd musculoskeletal skeletal muscle | facioscapulohumeral muscular dystrophy b-mode classification | grading | segmentation the dataset contains 25,005 b-mode ultrasound images from 290 participants, including 180 healthy participants and 110 participants with fshd. healthy-versus-fshd analysis is represented by the participant-level classification labels, while heckmatt grading and muscle segmentation are encoded separately according to their native annotations.">
+<div><a href="/datasets/0605/"><strong>Machine Learning-Driven Heckmatt Grading in FSHD</strong></a> <span class="dataset-id">0605</span></div>
+<span class="dataset-summary">Musculoskeletal · B-mode · participant=290, image=25005 · classification, grading, segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="musculoskeletal" data-access="open" data-search="transverse musculoskeletal ultrasound dataset for nmd assessment transverse musculoskeletal ultrasound dataset for neuromuscular disease assessment musculoskeletal biceps brachii | tibialis anterior | medial gastrocnemius b-mode segmentation | classification | measurement the dataset contains 3,917 transverse musculoskeletal ultrasound images from 1,283 subjects. expert cross-sectional-area masks are the principal spatial annotations. healthy/abnormal status and grayscale-derived quantitative information are retained as classification and measurement annotations rather than as free-text downstream assessment tasks.">
+<div><a href="/datasets/0606/"><strong>Transverse Musculoskeletal Ultrasound Dataset for NMD Assessment</strong></a> <span class="dataset-id">0606</span></div>
+<span class="dataset-summary">Musculoskeletal · B-mode · subject=1283, image=3917 · segmentation, classification, measurement</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="musculoskeletal" data-access="open" data-search="robotic and handheld lumbar spine ultrasound a large, paired dataset of robotic and handheld lumbar spine ultrasound with ground-truth ct benchmarking spine lumbar vertebral bone surface b-mode | ct segmentation | registration | reconstruction the resource includes 223 handheld and 375 robot-assisted lumbar-spine ultrasound scans. the 6,091 expert-annotated frames comprise 2,353 handheld and 3,738 robot-assisted frames selected from nine volunteers. paired ct scans, synchronized ultrasound tracking data, and ct-derived 3d vertebral surface models support registration and reconstruction. the former empty classification block has been removed because no native classification labels are described.">
+<div><a href="/datasets/0607/"><strong>Robotic and Handheld Lumbar Spine Ultrasound</strong></a> <span class="dataset-id">0607</span></div>
+<span class="dataset-summary">Spine · B-mode | CT · patient=63, scan=598, image=6091 · segmentation, registration, reconstruction</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="musculoskeletal" data-access="open" data-search="ai/ml-ready knee ultrasound dataset development of an ai/ml-ready knee ultrasound dataset in a population-based cohort knee knee joint b-mode | power doppler pretraining this dataset is not currently represented elsewhere in the atlas and is suitable for inclusion as a primary musculoskeletal ultrasound resource. it originates from the population-based johnston county health study (jocohs) and was created as an ai/ml-ready fair resource for research on knee osteoarthritis and related ultrasound phenotypes. associated publications describe a standardized protocol with seven images per knee. expert readers scored osteoarthritis-related ultrasound features including effusion/synovitis, power doppler signal, osteophytes, cartilage damage, meniscal extrusion, popliteal cysts, and calcium crystal deposition, with disagreements adjudicated by a third reader. however, the publications specifically state that the harvard dataverse currently provides all ultrasound images and limited metadata. because public availability of the final expert feature scores could not be independently confirmed from the currently accessible dataverse metadata, those scores are not encoded as native public annotations in this atlas entry. the associated 2025 cohort analysis included 861 participants and 1,711 knees with complete imaging data from a 902-participant johnston county health study cohort. these study-cohort counts are not used as the public dataset scale because the harvard dataverse is a versioned resource and the publicly summarized resource size is 7,571 ultrasound images. the currently accessible indexed harvard dataverse information identifies version 5.1. a dataset-specific reusable license could not be independently confirmed, so access.license is left null. verification is marked partial because the dataverse landing page could not be fully inspected from the verification environment.">
+<div><a href="/datasets/0608/"><strong>AI/ML-ready Knee Ultrasound Dataset</strong></a> <span class="dataset-id">0608</span></div>
+<span class="dataset-summary">Knee · B-mode | Power Doppler · image=7571 · pretraining</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="vessel" data-access="application" data-search="uk biobank carotid ultrasound uk biobank carotid ultrasound imaging resource carotid artery common carotid artery b-mode measurement this entry represents the uk biobank carotid-ultrasound resource family rather than a single frozen benchmark release. participant and image counts therefore vary by selected data field and release. the resource supports carotid phenotype and intima-media-thickness analysis through linkage with uk biobank participant metadata. it is application-controlled rather than an open-download dataset.">
+<div><a href="/datasets/0701/"><strong>UK Biobank carotid ultrasound</strong></a> <span class="dataset-id">0701</span></div>
+<span class="dataset-summary">Carotid artery · B-mode · participant=unknown, image=unknown · measurement</span>
+<span class="dataset-access">application</span>
+</li>
+<li data-category="vessel" data-access="open" data-search="cubs carotid ultrasound boundary study carotid artery common carotid artery | lumen-intima boundary | media-adventitia boundary b-mode segmentation | measurement cubs contains 2,176 common-carotid-artery b-mode images from 1,088 participants. its core spatial annotations are paired lumen-intima and media-adventitia boundaries rather than ordinary filled binary masks, so they are represented as surface/boundary segmentation. carotid intima-media thickness is a native quantitative use of these paired boundaries.">
+<div><a href="/datasets/0702/"><strong>CUBS</strong></a> <span class="dataset-id">0702</span></div>
+<span class="dataset-summary">Carotid artery · B-mode · participant=1088, image=2176 · segmentation, measurement</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="vessel" data-access="open" data-search="cca cca carotid artery ultrasound segmentation dataset used by mi-segnet carotid artery carotid artery lumen | carotid artery region b-mode segmentation cca contains 2,307 b-mode carotid-ultrasound images: 2,107 training images and 200 held-out validation images. domain generalization across ultrasound devices is the experimental setting of the mi-segnet study rather than a native dataset task, so only segmentation is encoded under tasks. no standalone data doi or explicit dataset license was confirmed.">
+<div><a href="/datasets/0703/"><strong>CCA</strong></a> <span class="dataset-id">0703</span></div>
+<span class="dataset-summary">Carotid artery · B-mode · image=2307 · segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="vessel" data-access="open" data-search="ccaui common carotid artery ultrasound images carotid artery common carotid artery b-mode segmentation the public release contains 1,100 carotid ultrasound images from 11 participants and 1,100 corresponding expert-verified masks, for 2,200 png files in total. each participant contributes 100 images and was examined on the left and right sides at least once. the resource can support carotid geometry measurement, but no independent measurement ground-truth table is distributed; measurement is therefore treated as a mask-derived use rather than a native dataset task. no dedicated peer-reviewed dataset paper was identified.">
+<div><a href="/datasets/0704/"><strong>CCAUI</strong></a> <span class="dataset-id">0704</span></div>
+<span class="dataset-summary">Carotid artery · B-mode · participant=11, image=1100, pair=1100 · segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="brain" data-access="open" data-search="bite brain images of tumors for evaluation brain brain tumor | resection cavity b-mode | mri registration bite contains data from 14 brain-tumor patients organized into four downloadable groups: pre-/post-resection ultrasound, preoperative mri with pre-resection ultrasound, pre-/post-operative mri, and preoperative mri with post-resection ultrasound. ultrasound data include original 2d b-mode sweeps and reconstructed 3d volumes. tumor segmentation masks are not provided. images primarily use minc format. target-registration-error analysis is an evaluation derived from the landmark annotations rather than a separate native task.">
+<div><a href="/datasets/0801/"><strong>BITE</strong></a> <span class="dataset-id">0801</span></div>
+<span class="dataset-summary">Brain · B-mode | MRI · patient=14 · registration</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="brain" data-access="open" data-search="resect retrospective evaluation of cerebral tumors brain low-grade glioma | neurosurgical resection region b-mode | mri registration resect contains 23 low-grade-glioma surgery cases with preoperative mri and intraoperative ultrasound. the core resource provides anatomical landmarks for mri-ius registration evaluation. related extension resources add tumor and resection-cavity segmentation labels, but those extensions are not treated here as native annotations of the core resect entry. no explicit reusable data license was confirmed on the accessible landing page.">
+<div><a href="/datasets/0802/"><strong>RESECT</strong></a> <span class="dataset-id">0802</span></div>
+<span class="dataset-summary">Brain · B-mode | MRI · case=23 · registration</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="brain" data-access="open" data-search="dataset of 3d ultrasound neuroimages dataset of 3d ultrasound neuroimages and supporting info neonatal brain transfontanellar brain b-mode pretraining this is a small unlabeled 3d transfontanellar ultrasound neuroimage resource with supporting files. the earlier atlas entry listed data augmentation, 2d slice synthesis, gan training, and representation research as tasks, but these are modeling uses rather than native annotations. because the current schema requires at least one task for an unlabeled reusable image resource, it is categorized under the generic pretraining task. no consistent manual semantic-segmentation labels or dedicated peer-reviewed dataset paper were verified. the entry was updated from the earlier 2025 zenodo record 14917169 to the 2026 record with supporting information.">
+<div><a href="/datasets/0803/"><strong>Dataset of 3D ultrasound neuroimages</strong></a> <span class="dataset-id">0803</span></div>
+<span class="dataset-summary">Neonatal brain · B-mode · file=9 · pretraining</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="brain" data-access="open" data-search="remind the brain resection multimodal imaging database brain brain tumor | brain parenchyma | resection cavity | residual tumor tissue | resected tissue b-mode | mri segmentation | registration remind contains 114 neurosurgical cases with preoperative mri, intraoperative mri, and intraoperative ultrasound. expert segmentations include tumor, brain parenchyma, resection cavity, and residual/resected tissue labels. image-guided neurosurgery is the broader clinical application of the resource; the native structured tasks are represented here as segmentation and registration.">
+<div><a href="/datasets/0804/"><strong>ReMIND</strong></a> <span class="dataset-id">0804</span></div>
+<span class="dataset-summary">Brain · B-mode | MRI · case=114 · segmentation, registration</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="brain" data-access="open" data-search="bratious bratious - brain tumor intraoperative ultrasound dataset brain glioma | brain tumor tissue b-mode segmentation bratious contains 1,669 intraoperative b-mode ultrasound images from 142 glioma patients, together with tumor segmentation masks and a metadata spreadsheet. tumor/no-tumor image classification can be derived from the segmentation masks, but no independent native classification annotation is required, so classification is not encoded as a separate task. this entry uses the latest verified zenodo record dated 2026-06-22; the concept doi is 10.5281/zenodo.16887362.">
+<div><a href="/datasets/0805/"><strong>BraTioUS</strong></a> <span class="dataset-id">0805</span></div>
+<span class="dataset-summary">Brain · B-mode · patient=142, image=1669 · segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="kidney" data-access="application" data-search="the open kidney ultrasound data set the open kidney ultrasound data set kidney native kidney | transplanted kidney | renal capsule | renal cortex | renal medulla | central echogenic complex b-mode classification | segmentation | quality_assessment the dataset contains 514 unique anonymized b-mode kidney ultrasound images from 514 distinct patients, including native and transplanted kidneys. twenty additional duplicate copies are included for annotation-consistency assessment, producing 534 delivered image files in total. in addition to kidney-type and view-type labels, the resource includes image-quality labels and fine-grained expert polygon annotations for the renal capsule, cortex, medulla, and central echogenic complex. the github repository provides code and annotation resources, while source ultrasound images require registration and manual approval before release through ubc onedrive.">
+<div><a href="/datasets/0901/"><strong>The Open Kidney Ultrasound Data Set</strong></a> <span class="dataset-id">0901</span></div>
+<span class="dataset-summary">Kidney · B-mode · patient=514, image=514, file=534 · classification, segmentation, quality_assessment</span>
+<span class="dataset-access">application</span>
+</li>
+<li data-category="prostate" data-access="open" data-search="prostate-mri-us-biopsy prostate mri and ultrasound with pathology and coordinates of tracked biopsy prostate prostate gland | prostate cancer-suspicious region | prostate biopsy core b-mode | mri segmentation | localization | grading | measurement | registration this is an independent multimodal prostate imaging collection derived from tracked mri-ultrasound fusion biopsy sessions. the current tcia version contains 1,151 participants, 2,799 studies, 4,819 series, and 102,397 mr/us dicom images. ultrasound is 3d transrectal imaging. the collection also provides target and biopsy spreadsheets, stl prostate/roi surfaces, biopsy overlay files, and a related dicom-annotation resource. that external annotation resource is described here rather than placed in family.related because it does not have a four-digit atlas id.">
+<div><a href="/datasets/1001/"><strong>Prostate-MRI-US-Biopsy</strong></a> <span class="dataset-id">1001</span></div>
+<span class="dataset-summary">Prostate · B-mode | MRI · patient=1151, study=2799, series=4819, image=102397 · segmentation, localization, grading, measurement, registration</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="prostate" data-access="open" data-search="μ-regpro mr to ultrasound registration for prostate challenge prostate prostate gland | prostate anatomical landmarks | prostate lesions b-mode | mri registration | segmentation | landmark_detection μ-regpro is an independent uclh prostate mri-trus registration dataset derived from participants in the smarttarget biopsy clinical trial and is unrelated to the ucla/tcia prostate-mri-us-biopsy acquisition family (1001). of 141 enrolled men, 108 had transverse ultrasound acquisitions suitable for the challenge and were included. the 108 cases were split into 65 training, 8 validation, and 35 test cases. the challenge homepage is https://muregpro.github.io/. the challenge-description resource has doi 10.5281/zenodo.7844907, and the separately released 2026 holdout-test resource has doi 10.5281/zenodo.19414480. these are retained in notes rather than under data.additional_resources because v3 data metadata intentionally supports only repository, url, doi, and version.">
+<div><a href="/datasets/1002/"><strong>μ-RegPro</strong></a> <span class="dataset-id">1002</span></div>
+<span class="dataset-summary">Prostate · B-mode | MRI · patient=108, pair=108, volume=216 · registration, segmentation, landmark_detection</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="prostate" data-access="open" data-search="micro-ultrasound prostate segmentation dataset micro-ultrasound prostate segmentation dataset prostate prostate gland micro-ultrasound segmentation this is an independent university of florida micro-ultrasound acquisition family and is unrelated to the ucla/tcia prostate-mri-us-biopsy dataset (1001) or the uclh μ-regpro mri-trus registration dataset (1002). the associated microsegnet paper trains on 55 patients and evaluates on 20 held-out patients. later studies commonly process the 3d scans as axial slices, but the atlas records the native public resource at the patient/volume level rather than treating derived slice counts as the primary dataset scale.">
+<div><a href="/datasets/1003/"><strong>Micro-Ultrasound Prostate Segmentation Dataset</strong></a> <span class="dataset-id">1003</span></div>
+<span class="dataset-summary">Prostate · Micro-ultrasound · patient=75, volume=75 · segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="nerve" data-access="application" data-search="ultrasound nerve segmentation kaggle ultrasound nerve segmentation dataset peripheral nerve brachial plexus b-mode segmentation the kaggle competition ran from may 19 to august 18, 2016. images are 2d grayscale ultrasound frames of the neck used to identify the brachial plexus for regional-anesthesia applications. the training set contains 5,635 images from 47 subjects and corresponding binary masks; the test set contains 5,508 unlabeled images from non-overlapping subjects. kaggle notes that the dataset can contain identical or highly similar frames and that human annotations may include noise or mistakes. no dedicated peer-reviewed dataset paper or dataset doi was identified. the competition page labels the license as &quot;subject to competition rules&quot;, so access.license is left null and the rule-acceptance requirement is represented under access.requirements.">
+<div><a href="/datasets/1101/"><strong>Ultrasound Nerve Segmentation</strong></a> <span class="dataset-id">1101</span></div>
+<span class="dataset-summary">Peripheral nerve · B-mode · participant=47, image=11143, pair=5635 · segmentation</span>
+<span class="dataset-access">application</span>
+</li>
+<li data-category="nerve" data-access="application" data-search="ubpd ultrasonic brachial plexus dataset peripheral nerve brachial plexus | muscle | vein | artery b-mode segmentation ubpd was constructed from 101 patients for multi-structure segmentation in brachial plexus ultrasound. professional anesthesiologists acquired the ultrasound data and manually annotated the brachial plexus nerve, muscle, vein, and artery using labelme. the paper contains an internal inconsistency in dataset size: the abstract, highlights, and contribution summary state 1,055 images, whereas section 3 states 1,052 images and the reported experimental split contains 955 training plus 97 test images, also totaling 1,052. therefore, 1,052 is used as the canonical image count. the original author-hosted dataset website was unreachable during verification on 2026-09-04. a current secondary ultrasound-dataset catalog describes the resource as requiring citation and contact with administrators for specific research-use terms; because the original access terms and files could not be independently inspected, the license is left null and verification.status is set to partial.">
+<div><a href="/datasets/1102/"><strong>UBPD</strong></a> <span class="dataset-id">1102</span></div>
+<span class="dataset-summary">Peripheral nerve · B-mode · participant=101, image=1052, pair=1052 · segmentation</span>
+<span class="dataset-access">application</span>
+</li>
+<li data-category="nerve" data-access="open" data-search="regional-us brachial plexus brachial plexus and needle annotations data in ultrasound videos peripheral nerve brachial plexus b-mode classification | segmentation | landmark_detection this is a multi-device brachial-plexus ultrasound video dataset designed for ultrasound-guided regional-anesthesia research. the public repository was created and the first data were uploaded in december 2022; needle annotation data were added subsequently. the repository contains scanner-specific data from esaote mylab one, sonosite m-turbo, and butterfly iq systems, together with brachial-plexus annotations, active-contour-assisted masks, and a sonosite needle-annotation subset. although bounding-box annotation text files are present, the repository explicitly states that individual boxes have no independent meaning and that their union is used to define the nerve-plexus mask; therefore, object detection is not listed as a native dataset task. the authors report 227 subjects, 227 videos, and approximately 41,000 annotated frames. detailed device-specific counts account for 226 videos and 40,200 frames, while the repository additionally contains one annotated demo video; the exact correspondence of this demo video to the reported total is not explicitly documented. the repository does not provide a machine-readable open-source/data license, but states that the deidentified videos are shared under a non-commercial data use agreement.">
+<div><a href="/datasets/1103/"><strong>Regional-US Brachial Plexus</strong></a> <span class="dataset-id">1103</span></div>
+<span class="dataset-summary">Peripheral nerve · B-mode · participant=227, video=227, frame=41000 · classification, segmentation, landmark_detection</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="ovary" data-access="open" data-search="ovarian ultrasound image dataset ovarian ultrasound image dataset ovary ovary b-mode classification this kaggle release contains 6,879 grayscale ovarian ultrasound images for five-class ovarian-condition classification: healthy ovary, dominant follicle, polycystic ovary, simple cyst, and complex cyst. the class counts reported on the data card sum exactly to 6,879 images. no segmentation, detection, landmark, or measurement annotations are documented, so classification is treated as the only native task. dataset provenance is incompletely documented. the kaggle page does not report the number of patients, acquisition institution or country, scanner, transducer, acquisition period, official train/validation/test split, or a dedicated dataset publication. the uploader account is named &quot;uci machine learning&quot;, but its kaggle profile identifies it as universal computing innovations; therefore, this dataset should not be described as an official uci machine learning repository resource. the kaggle data card lists the dataset license as cc0: public domain. verification is consequently marked partial despite the dataset being publicly downloadable.">
+<div><a href="/datasets/1201/"><strong>Ovarian Ultrasound Image Dataset</strong></a> <span class="dataset-id">1201</span></div>
+<span class="dataset-summary">Ovary · B-mode · image=6879 · classification</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="ovary" data-access="open" data-search="pcos dataset figshare polycystic ovary syndrome ultrasound dataset ovary ovary b-mode classification this resource was posted to figshare on 2024-11-12 by indirani a and is intended for automated pcos detection and explainable-ai research. the figshare metadata explicitly states that the images were sourced from publicly available datasets, so this entry is classified as an aggregate rather than a primary clinical dataset. the primary figshare record reports 12,680 ultrasound images but does not document the contributing source datasets, patient count, acquisition institutions, scanner information, official train/validation/test split, or class distribution. later publications using the same figshare doi generally describe the data as grayscale ovarian ultrasound images for binary pcos classification and commonly report 11,784 usable images, comprising 6,784 pcos and 5,000 non-pcos images. this discrepancy cannot be fully reconciled from the public metadata, so 12,680 is retained as the canonical repository count and verification.status is set to partial. no dedicated associated dataset publication is listed by figshare or the nlm dataset catalog. later papers using the resource are therefore treated as downstream studies rather than as the dataset&#39;s primary paper.">
+<div><a href="/datasets/1202/"><strong>PCOS Dataset</strong></a> <span class="dataset-id">1202</span></div>
+<span class="dataset-summary">Ovary · B-mode · image=12680 · classification</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="ovary" data-access="open" data-search="mmotu multi-modality ovarian tumor ultrasound image dataset ovary ovarian tumor b-mode | color doppler | ceus classification | segmentation mmotu is a single-center multi-modality ovarian tumor ultrasound dataset collected at beijing shijitan hospital, capital medical university. it contains 1,639 images from 294 patients and consists of the otu_2d and otu_ceus subsets. the github repository was created in july 2022 and the original arxiv description was released in 2022, so 2022 is used as the dataset release year. the work was subsequently published in pattern recognition under the revised title &quot;unsupervised cross-domain semantic segmentation on multi-modality ovarian tumor ultrasound data.&quot; pixel-wise semantic annotations and global tumor-category annotations were produced by 27 obstetrics and gynecology experts. each image was annotated by one expert and checked by another, with pathological reports used as reference. the official mmotu segmentation code uses two classes, &quot;background&quot; and &quot;ovariantumor&quot;, and binary mask files with the suffix &quot;_binary.png&quot;. although unsupervised domain adaptation is the principal methodological setting investigated in the associated paper, it is not listed as a native dataset task because it is an experimental learning setting rather than an additional annotation type. the github repository contains an apache-2.0 license inherited from mmsegmentation and explicitly copyrighted to the mmsegmentation authors. no separate dataset-specific license was identified for the mmotu image files, so access.license is conservatively left null.">
+<div><a href="/datasets/1203/"><strong>MMOTU</strong></a> <span class="dataset-id">1203</span></div>
+<span class="dataset-summary">Ovary · B-mode | Color Doppler | CEUS · patient=294, image=1639, pair=1639 · classification, segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="ovary" data-access="open" data-search="pcosgen pcosgen dataset for automatic polycystic ovary syndrome classification ovary ovary | polycystic ovary ultrasound classification pcosgen was developed for the auto-pcos classification challenge and aggregates ovarian ultrasound frames collected from multiple internet resources, including youtube, ultrasoundcases.info, and kaggle. the dataset therefore does not represent a single prospective or retrospective clinical cohort and is classified as an aggregate dataset. the original pcosgen-train release appeared on zenodo in december 2023 under record 10430727. the authors subsequently released an updated training dataset under record 14592001 on january 3, 2025 and explicitly requested that researchers use the updated release rather than previous versions. it contains 3,200 images, with inconsistent resolutions but most images approximately 300 x 300 pixels. pcosgen-test contains 1,468 images. test labels were initially withheld during the auto-pcos challenge and were later made public. the updated test release is zenodo record 14591782. together, the official training and test resources contain 4,668 ultrasound images. the latest zenodo descriptions provide two levels of classification: a general normal-versus-abnormal label and, for abnormal images, a specific indication of whether a polycystic ovary is visible. no native segmentation, detection, landmark, or measurement annotations are documented. a dataset-specific license could not be unambiguously confirmed from the currently retrievable zenodo metadata, so access.license is conservatively left null.">
+<div><a href="/datasets/1204/"><strong>PCOSGen</strong></a> <span class="dataset-id">1204</span></div>
+<span class="dataset-summary">Ovary · Ultrasound · image=4668 · classification</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="animal" data-access="open" data-search="opulm pala open platform for ultrasound localization microscopy - performance assessment of localization algorithms microvasculature microbubbles | vascular structures ultrafast ultrasound | ceus localization | tracking | reconstruction opulm pala contains six benchmark datasets for ultrasound localization microscopy, including simulated and in vivo acquisitions. the resource is designed to assess microbubble localization, trajectory recovery, and vascular reconstruction. algorithm benchmarking is the evaluation purpose rather than an additional native dataset task. atlas entry 1302 is related through the same ulm benchmarking work but represents a distinct rat-brain acquisition and public data release, so neither resource is treated as the parent of the other.">
+<div><a href="/datasets/1301/"><strong>OPULM PALA</strong></a> <span class="dataset-id">1301</span></div>
+<span class="dataset-summary">Microvasculature · Ultrafast ultrasound | CEUS · acquisition=6 · localization, tracking, reconstruction</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="animal" data-access="open" data-search="in vivo rat brain for ultrasound localization microscopy in vivo rat brain for ultrasound localization microscopy: raw and beamformed data rat brain cerebral microvasculature rf | b-mode | ultrafast ultrasound beamforming | reconstruction | signal_analysis this resource contains in vivo rat-brain ultrasound-localization-microscopy acquisitions released as raw rf data and beamformed ultrasound data, together with acquisition metadata. it does not provide a unified semantic disease or anatomical label set. microbubble localization and tracking are important downstream ulm processing steps, but the reusable native resource is primarily suited to beamforming, reconstruction, and signal-analysis research. it shares the associated benchmarking paper with atlas entry 1301 but is a distinct acquisition and release rather than a subset or derived version of 1301.">
+<div><a href="/datasets/1302/"><strong>In vivo rat brain for Ultrasound Localization Microscopy</strong></a> <span class="dataset-id">1302</span></div>
+<span class="dataset-summary">Rat brain · RF | B-mode | Ultrafast ultrasound · file=23, frame=~200000 · beamforming, reconstruction, signal_analysis</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="animal" data-access="open" data-search="mouse brain tumor ultrasound high-resolution ultrasound data for ai-based segmentation in mouse brain tumor mouse brain brain tumor b-mode segmentation the dataset contains 1,856 high-resolution mouse-brain ultrasound images, including 1,448 tumor images and 408 no-tumor images. its native supervision is pixel-wise brain-tumor segmentation. binary tumor/no-tumor classification is directly derivable from the segmentation annotations and is therefore not duplicated as a separate native task.">
+<div><a href="/datasets/1303/"><strong>Mouse Brain Tumor Ultrasound</strong></a> <span class="dataset-id">1303</span></div>
+<span class="dataset-summary">Mouse brain · B-mode · image=1856 · segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="animal" data-access="open" data-search="open-3dulm / transcranial mice brain 3d transcranial ultrasound localization microscopy in awake mice mouse brain transcranial cerebral microvasculature ultrafast ultrasound reconstruction | signal_analysis open-3dulm contains spatiotemporal transcranial ultrasound-localization- microscopy acquisitions from five awake mice and an open processing pipeline. the resource is intended for 3d/4d ulm reconstruction, microvascular analysis, and cerebral blood-flow research. because no unified semantic or quantitative ground-truth annotation set is documented in the atlas source, microvascular analysis and blood-flow quantification are treated as downstream analyses; the native technical tasks are represented as reconstruction and signal analysis.">
+<div><a href="/datasets/1304/"><strong>Open-3DULM / Transcranial mice brain</strong></a> <span class="dataset-id">1304</span></div>
+<span class="dataset-summary">Mouse brain · Ultrafast ultrasound · subject=5, video=370 · reconstruction, signal_analysis</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="animal" data-access="open" data-search="spinal cord injury ultrasound dataset open-source ultrasound dataset for spinal cord injury localization and anatomical segmentation porcine spinal cord spinal cord | spinal cord injury b-mode classification | segmentation | detection the dataset contains 10,223 sagittal b-mode porcine spinal-cord ultrasound images, comprising 4,467 pre-injury and 5,756 post-injury images. it provides injury-status labels, anatomical segmentation masks, and injury-localization bounding boxes for 2,245 images. because the spatial injury annotations are bounding boxes, the native spatial task is encoded as detection rather than duplicated as both localization and detection. a specific reusable dataset license was not confirmed.">
+<div><a href="/datasets/1305/"><strong>Spinal Cord Injury Ultrasound Dataset</strong></a> <span class="dataset-id">1305</span></div>
+<span class="dataset-summary">Porcine spinal cord · B-mode · image=10223 · classification, segmentation, detection</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="animal" data-access="open" data-search="ulmshare ulmshare ultrasound localization microscopy data resource mouse microvasculature microvascular network raw channel data | ultrafast ultrasound tracking | reconstruction | signal_analysis ulmshare contains 99 ultrasound-localization-microscopy acquisitions from 61 mice and is approximately 30 tb in size. it provides raw channel data, acquisition metadata, and selected ulm reconstructions and microbubble trajectories. vascular imaging and algorithm benchmarking are downstream research uses rather than separate native tasks. no dedicated peer-reviewed dataset paper or explicit reusable dataset license was verified.">
+<div><a href="/datasets/1306/"><strong>ULMShare</strong></a> <span class="dataset-id">1306</span></div>
+<span class="dataset-summary">Mouse microvasculature · Raw channel data | Ultrafast ultrasound · subject=61, acquisition=99, file=unknown · tracking, reconstruction, signal_analysis</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="animal" data-access="open" data-search="gpc3-labeled microbubbles gpc3-labeled microbubbles for molecular ultrasound imaging of hepatocellular carcinoma mouse liver tumor hepg2 xenograft tumor | hepatocellular carcinoma ceus signal_analysis this resource contains contrast-ultrasound images demonstrating binding of gpc3-targeted microbubbles to tumor in an in-vivo mouse model of hepatocellular carcinoma. it accompanies a 2026 molecular imaging and biology study on site-specific antibody-conjugated microbubbles for molecular ceus imaging. the public dataset metadata does not document classification labels, segmentation masks, bounding boxes, or other machine-learning annotations. accordingly, no annotation type is inferred and the native research use is conservatively represented as signal_analysis. the mendeley record describes a nude mouse harboring a hepg2 flank tumor, whereas the associated paper discusses its broader in-vivo hcc imaging experiments. the atlas preserves the dataset-specific mendeley description rather than harmonizing these model descriptions.">
+<div><a href="/datasets/1307/"><strong>GPC3-labeled microbubbles</strong></a> <span class="dataset-id">1307</span></div>
+<span class="dataset-summary">Mouse liver tumor · CEUS · image=unknown · signal_analysis</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="multi-anatomy" data-access="open" data-search="clinical ultrasound image repository clinical ultrasound image repository multiple abdomen | heart | obstetric and gynecologic anatomy ultrasound pretraining the repository contains 2,000 clinical ultrasound studies from 2,000 subjects, with approximately one third of the resource assigned to abdominal, cardiac, and obstetric/gynecologic imaging. the data are distributed as clinical dicom resources with metadata but without a unified manual semantic-label set. metadata-based anatomy or view studies are possible downstream uses, but no consistent atlas-wide anatomy/view ground truth is encoded as a native task. because the resource is primarily useful as a broad unlabeled multi-anatomy imaging collection, it is categorized under pretraining. anonymous s3 access is available, and the resource is managed by the monai development team.">
+<div><a href="/datasets/1901/"><strong>Clinical Ultrasound Image Repository</strong></a> <span class="dataset-id">1901</span></div>
+<span class="dataset-summary">Multiple · Ultrasound · subject=2000, study=2000 · pretraining</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="multi-anatomy" data-access="open" data-search="usenhance 2023 ultrasound image enhancement challenge 2023 multiple thyroid | carotid artery | liver | kidney | breast ultrasound enhancement the challenge design proposed 1,500 low/high-quality pairs from 109 patients, with 1,050 training pairs and 450 test pairs. the current public downloads expose the full 1,050 training pairs but only 364 low-quality test inputs, with no public test reference images. the missing 86 proposed test cases correspond to the breast range under the released id scheme. public training pairs comprise 202 breast, 286 carotid-artery, 122 kidney, 149 liver, and 291 thyroid pairs. the challenge-design doi 10.5281/zenodo.7841250 is retained as a verification source rather than encoded as a dataset paper. the proposal states cc by-sa for data use without specifying a version; its own document record is licensed cc by-nd 4.0, which applies to the proposal rather than the ultrasound image archive.">
+<div><a href="/datasets/1902/"><strong>USenhance 2023</strong></a> <span class="dataset-id">1902</span></div>
+<span class="dataset-summary">Multiple · Ultrasound · patient=109, pair=1050, image=2464 · enhancement</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="multi-anatomy" data-access="open" data-search="chinese multi-organ ultrasound image-text datasets chinese breast, thyroid, and liver ultrasound image-text datasets used for ultrasound report generation multiple breast | thyroid | liver ultrasound report_generation the paper reports 7,390 patients rather than 7,390 image-report pairs and does not separately state a report count. the current public archive contains 7,364 json records and 17,149 images. every released record has a non-empty finding field and two image-path entries, although 21 records repeat the same image path rather than naming two distinct images. the manifests reference 14,707 distinct image files, leaving 2,442 released images unreferenced. the public record count is 26 lower than the paper cohort count across the three organs. no dataset-specific license was identified. unsupervised report clustering, pseudo-label learning, and image-text feature alignment are methodological settings of the associated study rather than additional native annotation tasks.">
+<div><a href="/datasets/1903/"><strong>Chinese multi-organ ultrasound image-text datasets</strong></a> <span class="dataset-id">1903</span></div>
+<span class="dataset-summary">Multiple · Ultrasound · patient=7390, record=7364, image=17149 · report_generation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="multi-anatomy" data-access="open" data-search="ultrasound normal kidney image ultrasound normal kidney image computer vision dataset abdomen kidney | liver | spleen b-mode segmentation roboflow v1 contains 1,080 images, all assigned to the training set, with no preprocessing or augmentation reported. although the project name emphasizes normal kidney imaging, the released segmentation classes also include liver and spleen; the atlas therefore records this entry under multi-anatomy with abdomen as the primary anatomy and kidney, liver, and spleen as targets. the label &quot;normal-kidney&quot; is preserved as a released segmentation class rather than interpreted as a separate anatomical organ. patient count, acquisition institution, equipment, selection criteria, and source provenance are not documented. during verification, page metadata were available through search indexing, but direct archive access was blocked by cloudflare; verification is therefore marked partial.">
+<div><a href="/datasets/1904/"><strong>Ultrasound Normal Kidney Image</strong></a> <span class="dataset-id">1904</span></div>
+<span class="dataset-summary">Abdomen · B-mode · image=1080 · segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="other" data-access="open" data-search="gist514-db gist514-db gastrointestinal tract gastrointestinal stromal tumor | leiomyoma b-mode classification | detection | segmentation | localization gist514-db contains 514 endoscopic-ultrasound images/cases: 263 gastrointestinal stromal tumors and 251 leiomyomas. native annotations include class labels, lesion bounding boxes, lesion contours/instance annotations, and anatomical-location information. endoscopic acquisition is recorded in acquisition.note while the underlying imaging mode is normalized to b-mode.">
+<div><a href="/datasets/2001/"><strong>GIST514-DB</strong></a> <span class="dataset-id">2001</span></div>
+<span class="dataset-summary">Gastrointestinal tract · B-mode · case=514, image=514 · classification, detection, segmentation, localization</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="other" data-access="open" data-search="lepset lepset pancreas pancreatic cancer b-mode classification | pretraining lepset contains 11,500 endoscopic-ultrasound images from 420 patients. the labeled subset contains 3,500 images for pancreatic-cancer versus non-pancreatic-cancer classification, while another 8,000 images are unlabeled. the unlabeled portion is retained as a native pretraining resource rather than encoding self-supervised learning as a separate learning-paradigm task. the zenodo record is a data resource rather than a dedicated peer-reviewed paper, so paper is set to null.">
+<div><a href="/datasets/2002/"><strong>LEPset</strong></a> <span class="dataset-id">2002</span></div>
+<span class="dataset-summary">Pancreas · B-mode · patient=420, image=11500, image=3500, image=8000 · classification, pretraining</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="other" data-access="open" data-search="c-trus c-trus colon colon wall | ulcerative colitis b-mode segmentation c-trus contains 827 transabdominal b-mode ultrasound images extracted from sequences of 13 patients and provides pixel-wise colon-wall masks. bowel-wall localization and thickness/inflammation quantification can be derived from the masks or used as downstream analyses, but no independent localization or measurement ground-truth annotation is encoded here; segmentation is therefore the only native task.">
+<div><a href="/datasets/2003/"><strong>C-TRUS</strong></a> <span class="dataset-id">2003</span></div>
+<span class="dataset-summary">Colon · B-mode · patient=13, image=827 · segmentation</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="other" data-access="open" data-search="opticnervesheaths optic nerve sheath transorbital ultrasound images optic nerve sheath optic nerve | optic nerve sheath b-mode segmentation | localization | measurement the current mendeley release contains 464 transorbital b-mode ultrasound images with multi-annotator optic-nerve/optic-nerve-sheath region and diameter-related annotations. the release year is 2023, and the atlas points to the current mendeley data version 2.">
+<div><a href="/datasets/2004/"><strong>OpticNerveSheaths</strong></a> <span class="dataset-id">2004</span></div>
+<span class="dataset-summary">Optic nerve sheath · B-mode · image=464 · segmentation, localization, measurement</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="other" data-access="open" data-search="ultrasound elastography dataset for unsupervised training ultrasound elastography dataset for unsupervised training tissue-mimicking breast phantom hard inclusions | elastic tissue deformation rf | elastography pretraining | signal_analysis this is a 2022 public release of 2,200 paired rf acquisitions from a tissue-mimicking breast phantom. pair relationships are available, but ground-truth displacement maps, strain maps, segmentation masks, and diagnostic labels are not. consequently, displacement estimation and optical-flow estimation are downstream unsupervised modeling objectives rather than supervised native annotations. the atlas therefore represents the reusable resource as pretraining and signal-analysis data. separate in-vivo liver-cancer evaluation data described in associated papers are not established as part of this public release and are excluded. the official page does not state a dataset license or exact reusable train/validation/test counts. the current dropbox shared-folder archive is about 35.8 gb and was not fully downloaded during verification, so verification is marked partial.">
+<div><a href="/datasets/2005/"><strong>Ultrasound Elastography Dataset for Unsupervised Training</strong></a> <span class="dataset-id">2005</span></div>
+<span class="dataset-summary">Tissue-mimicking breast phantom · RF | Elastography · pair=2200 · pretraining, signal_analysis</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="other" data-access="open" data-search="regensburg pediatric appendicitis dataset regensburg pediatric appendicitis dataset pediatric abdomen appendix | right lower quadrant | intestines | lymph nodes | reproductive organs b-mode classification the public release and the paper represent different stages of the cohort. the spreadsheet contains 782 rows, 760 of which have a non-empty us_number, while the image archive contains 2,097 files under 707 numeric filename prefixes. only 579 prefixes link to the current spreadsheet; those matched prefixes contain 1,727 raw images, whereas the paper reports a 579-patient, 1,709-image analysis subset after additional exclusions. these counts are therefore recorded separately rather than merged into a single misleading dataset size. the release contains patient-level diagnosis, management, severity, clinical/laboratory variables, and expert-recorded ultrasonographic findings, but no pixel-level masks or bounding boxes. multiview learning, image-and-tabular multimodal learning, and concept-bottleneck learning are methodological settings of the associated work rather than additional native dataset tasks.">
+<div><a href="/datasets/2006/"><strong>Regensburg Pediatric Appendicitis Dataset</strong></a> <span class="dataset-id">2006</span></div>
+<span class="dataset-summary">Pediatric abdomen · B-mode · record=782, image=2097, patient=579 · classification</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="other" data-access="open" data-search="dermatologic ultrasound images for classification dermatologic ultrasound images for classification skin skin lesion | skin tumor b-mode | color doppler classification this resource is not currently represented elsewhere in the atlas and is suitable for inclusion as a primary medical-ultrasound dataset. the public kaggle version contains 202 skin-lesion instances, each intended to include paired b-mode and color doppler images plus a binary benign/malignant label, a specific diagnosis field (dx), and transducer-frequency metadata. the associated 2022 paper describes a larger institutional study cohort: 235 histologically confirmed skin-lesion images were used for model development and an additional 35 images for external testing. these paper counts should not be substituted for the 202-instance public kaggle release. a 2026 study that re-used the kaggle resource reported several data-quality issues: b-mode/doppler filenames were inverted for records 57, 59, and 90; filename-format corrections were needed for several other records; and records 6, 62, 74, and 121 contained two doppler images instead of a proper b-mode/doppler pair. these issues do not invalidate the dataset but should be considered during preprocessing. a 2025 review of publicly disseminated ultrasound resources independently lists this dataset as an open-access skin-ultrasound dataset with 202 cases. no dataset-specific reusable license could be independently confirmed from the currently retrievable kaggle metadata, so access.license is left null.">
+<div><a href="/datasets/2007/"><strong>Dermatologic Ultrasound Images for classification</strong></a> <span class="dataset-id">2007</span></div>
+<span class="dataset-summary">Skin · B-mode | Color Doppler · case=202, pair=202, image=404 · classification</span>
+<span class="dataset-access">open</span>
+</li>
+<li data-category="other" data-access="open" data-search="3d-eus-paf 3d-eus-paf: a 3d endoanal ultrasound image dataset for assessment of perianal fistulas and abscesses anorectal region perianal fistula | perianal abscess ultrasound classification version 3 of 3d-eus-paf was published on 15 september 2026. the dataset was originally released as version 1 on 13 march 2024, so release_year records the first public release year rather than the latest version year. the current mendeley record contains 160 three-dimensional endoanal ultrasound images from 34 patients and seven fistula/abscess categories. the public files include an image archive and an accompanying spreadsheet. version 3 is distributed under cc by-nc 4.0. no dedicated peer-reviewed dataset paper was identified from the current mendeley record, so paper is set to null.">
+<div><a href="/datasets/2008/"><strong>3D-EUS-PAF</strong></a> <span class="dataset-id">2008</span></div>
+<span class="dataset-summary">Anorectal region · Ultrasound · patient=34, image=160 · classification</span>
+<span class="dataset-access">open</span>
+</li></ul>
+<script>
+(function () {
+  const query = document.getElementById('dataset-search');
+  const category = document.getElementById('dataset-category');
+  const access = document.getElementById('dataset-access');
+  const entries = Array.from(document.querySelectorAll('#dataset-list li'));
+  const count = document.getElementById('dataset-count');
+  function filter() {
+    const text = query.value.trim().toLowerCase();
+    let visible = 0;
+    entries.forEach((entry) => {
+      const match = (!text || entry.dataset.search.includes(text))
+        && (!category.value || entry.dataset.category === category.value)
+        && (!access.value || entry.dataset.access === access.value);
+      entry.hidden = !match;
+      if (match) visible++;
+    });
+    count.textContent = visible + ' of ' + entries.length + ' records';
+  }
+  [query, category, access].forEach((control) => control.addEventListener('input', filter));
+  filter();
+})();
+</script></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Peng Zhe</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.6.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.6.0"></script><script src="/js/main.js?v=5.6.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/fireworks.min.js"></script><script id="canvas_nest" defer="defer" color="88,166,255" opacity="0.5" zIndex="-1" count="150" mobile="true" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-nest.min.js"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="请输入关键字进行查找" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.6.0"></script></div></div></body></html>
